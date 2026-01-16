@@ -20,3 +20,26 @@ android {
 
     kotlinOptions {
         jvmTarget = "1.8"
+    }
+
+    defaultConfig {
+        applicationId = "com.example.gmeeting"
+        // agora_rtc_engine requires NDK support which starts at API 21
+        minSdk = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    buildTypes {
+        release {
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
