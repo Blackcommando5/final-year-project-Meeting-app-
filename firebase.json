@@ -12,3 +12,16 @@
           "fileOutput": "android/app/google-services.json"
         }
       },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "claude-final-f3159",
+          "configurations": {
+            "android": "1:612475226938:android:3492818a5521f96a801e03",
+            "ios": "1:612475226938:ios:75b7c39bf8d451c9801e03",
+            "web": "1:612475226938:web:dc6447736934d24e801e03"
+          }
+        }
+      }
+    }
+  }
+}
