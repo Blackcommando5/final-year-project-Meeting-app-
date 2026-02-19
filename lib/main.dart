@@ -17,3 +17,22 @@ import 'package:gmeeting/firebase_options.dart';
 ///    - Create a free account at https://console.agora.io
 ///    - Create a project and copy the App ID
 ///    - Paste it into AppConstants.agoraAppId in core/constants/constants.dart
+///    - Set your Agora project to "Testing" mode (no token) for quick start
+///
+/// 3. Android permissions — already declared in AndroidManifest.xml by
+///    permission_handler; verify CAMERA & RECORD_AUDIO are present.
+///
+/// 4. iOS permissions — add NSCameraUsageDescription &
+///    NSMicrophoneUsageDescription to ios/Runner/Info.plist.
+/// ──────────────────────────────────────────────────────────────────────────
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await dotenv.load(fileName: ".env");
+
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  runApp(
+    const ProviderScope(
+      child: GMeetingApp(),
