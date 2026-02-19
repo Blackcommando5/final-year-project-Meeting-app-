@@ -1,0 +1,14 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "claude-final-f3159",
+          "appId": "1:612475226938:android:3492818a5521f96a801e03",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
