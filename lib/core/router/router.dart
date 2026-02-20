@@ -18,3 +18,24 @@ class _AuthNotifier extends ChangeNotifier {
 final routerProvider = Provider<GoRouter>((ref) {
   final authNotifier = _AuthNotifier(ref);
 
+  return GoRouter(
+    initialLocation: '/login',
+    refreshListenable: authNotifier,
+    redirect: (context, state) {
+      final isLoggedIn =
+          ref.read(authStateChangesProvider).asData?.value != null;
+      final loc = state.matchedLocation;
+
+      final isAuthRoute = loc == '/login' || loc == '/register';
+
+      if (!isLoggedIn && !isAuthRoute) return '/login';
+      if (isLoggedIn && isAuthRoute) return '/home';
+      return null;
+    },
+    routes: [
+      GoRoute(
+        path: '/login',
+        builder: (_, __) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: '/register',
