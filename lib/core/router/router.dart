@@ -39,3 +39,23 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/register',
+        builder: (_, __) => const RegisterScreen(),
+      ),
+      GoRoute(
+        path: '/home',
+        builder: (_, __) => const HomeScreen(),
+      ),
+      GoRoute(
+        path: '/meeting/:meetingId',
+        builder: (_, state) {
+          final id = state.pathParameters['meetingId']!;
+          return MeetingScreen(meetingId: id);
+        },
+      ),
+      GoRoute(
+        path: '/history',
+        builder: (_, __) => const HistoryScreen(),
+      ),
+    ],
+  );
+});
