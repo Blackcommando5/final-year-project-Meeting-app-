@@ -17,3 +17,23 @@ class AppColors {
 
   // Surfaces
   static const Color background = Color(0xFFF8F9FA);
+  static const Color surface = Colors.white;
+  static const Color surfaceVariant = Color(0xFFF1F3F4);
+  static const Color onSurface = Color(0xFF202124);
+  static const Color textSecondary = Color(0xFF5F6368);
+  static const Color textTertiary = Color(0xFF80868B);
+  static const Color divider = Color(0xFFE8EAED);
+
+  // Meeting room (dark)
+  static const Color meetingBg = Color(0xFF202124);
+  static const Color meetingCard = Color(0xFF3C4043);
+  static const Color meetingControl = Color(0xFF3C4043);
+  static const Color meetingControlActive = Color(0xFF5F6368);
+  static const Color endCall = Color(0xFFEA4335);
+
+  // Gradients
+  static const LinearGradient primaryGradient = LinearGradient(
+    colors: [Color(0xFF1A73E8), Color(0xFF4A9AF5)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
