@@ -36,3 +36,22 @@ void main() async {
   runApp(
     const ProviderScope(
       child: GMeetingApp(),
+    ),
+  );
+}
+
+class GMeetingApp extends ConsumerWidget {
+  const GMeetingApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(routerProvider);
+
+    return MaterialApp.router(
+      title: 'GMeeting',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.lightTheme,
+      routerConfig: router,
+    );
+  }
+}
