@@ -102,3 +102,29 @@ class GoogleSignInButton extends StatelessWidget {
                 children: [
                   Container(
                     width: 24,
+                    height: 24,
+                    decoration: const BoxDecoration(shape: BoxShape.circle),
+                    child: const _GoogleLogo(),
+                  ),
+                  const SizedBox(width: 12),
+                  const Text(
+                    'Continue with Google',
+                    style: TextStyle(
+                      color: AppColors.onSurface,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+class _GoogleLogo extends StatelessWidget {
+  const _GoogleLogo();
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(size: const Size(24, 24), painter: _GoogleLogoPainter());
