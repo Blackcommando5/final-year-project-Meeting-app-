@@ -128,3 +128,29 @@ class _GoogleLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomPaint(size: const Size(24, 24), painter: _GoogleLogoPainter());
+  }
+}
+
+class _GoogleLogoPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = size.width / 2;
+
+    // Red arc (top-left)
+    final redPaint = Paint()
+      ..color = const Color(0xFFEA4335)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = size.width * 0.15;
+    canvas.drawArc(Rect.fromCircle(center: center, radius: radius * 0.75),
+        -2.36, 1.57, false, redPaint);
+
+    // Yellow arc (bottom-left)
+    final yellowPaint = Paint()
+      ..color = const Color(0xFFFBBC05)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = size.width * 0.15;
+    canvas.drawArc(Rect.fromCircle(center: center, radius: radius * 0.75),
+        -0.79, -1.57, false, yellowPaint);
+
+    // Green arc (bottom-right)
