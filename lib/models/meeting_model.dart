@@ -41,3 +41,25 @@ class MeetingModel {
       isActive: map['isActive'] ?? false,
       summary: map['summary'] as Map<String, dynamic>?,
     );
+  }
+
+  MeetingModel copyWith({
+    String? meetingId,
+    String? hostId,
+    DateTime? createdAt,
+    DateTime? endedAt,
+    List<String>? participants,
+    bool? isActive,
+    Map<String, dynamic>? summary,
+  }) {
+    return MeetingModel(
+      meetingId: meetingId ?? this.meetingId,
+      hostId: hostId ?? this.hostId,
+      createdAt: createdAt ?? this.createdAt,
+      endedAt: endedAt ?? this.endedAt,
+      participants: participants ?? this.participants,
+      isActive: isActive ?? this.isActive,
+      summary: summary ?? this.summary,
+    );
+  }
+}
