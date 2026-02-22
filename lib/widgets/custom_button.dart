@@ -154,3 +154,29 @@ class _GoogleLogoPainter extends CustomPainter {
         -0.79, -1.57, false, yellowPaint);
 
     // Green arc (bottom-right)
+    final greenPaint = Paint()
+      ..color = const Color(0xFF34A853)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = size.width * 0.15;
+    canvas.drawArc(Rect.fromCircle(center: center, radius: radius * 0.75), 0.78,
+        1.57, false, greenPaint);
+
+    // Blue arc (right) + horizontal bar
+    final bluePaint = Paint()
+      ..color = const Color(0xFF4285F4)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = size.width * 0.15;
+    canvas.drawArc(Rect.fromCircle(center: center, radius: radius * 0.75), 2.36,
+        -1.57, false, bluePaint);
+
+    // Blue horizontal bar
+    canvas.drawLine(
+      Offset(size.width * 0.5, size.height * 0.5),
+      Offset(size.width * 0.92, size.height * 0.5),
+      bluePaint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
