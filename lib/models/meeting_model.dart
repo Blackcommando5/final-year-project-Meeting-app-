@@ -20,3 +20,24 @@ class MeetingModel {
   Map<String, dynamic> toMap() {
     return {
       'meetingId': meetingId,
+      'hostId': hostId,
+      'createdAt': createdAt.millisecondsSinceEpoch,
+      'endedAt': endedAt?.millisecondsSinceEpoch,
+      'participants': participants,
+      'isActive': isActive,
+      if (summary != null) 'summary': summary,
+    };
+  }
+
+  factory MeetingModel.fromMap(Map<String, dynamic> map) {
+    return MeetingModel(
+      meetingId: map['meetingId'] ?? '',
+      hostId: map['hostId'] ?? '',
+      createdAt: DateTime.fromMillisecondsSinceEpoch(map['createdAt'] ?? 0),
+      endedAt: map['endedAt'] != null
+          ? DateTime.fromMillisecondsSinceEpoch(map['endedAt'])
+          : null,
+      participants: List<String>.from(map['participants'] ?? []),
+      isActive: map['isActive'] ?? false,
+      summary: map['summary'] as Map<String, dynamic>?,
+    );
