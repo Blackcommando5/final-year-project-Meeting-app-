@@ -150,3 +150,28 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           controller: _passwordCtrl,
                           obscureText: true,
                           prefixIcon: Icons.lock_outlined,
+                          textInputAction: TextInputAction.done,
+                          onSubmitted: (_) => _loginWithEmail(),
+                          validator: (v) {
+                            if (v == null || v.isEmpty) {
+                              return 'Enter your password';
+                            }
+                            if (v.length < 6) {
+                              return 'Password must be at least 6 characters';
+                            }
+                            return null;
+                          },
+                        ),
+                        const SizedBox(height: 20),
+                        PrimaryButton(
+                          label: 'Sign in',
+                          onPressed: _loginWithEmail,
+                          isLoading: _isLoading,
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  // Register link
