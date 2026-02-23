@@ -23,3 +23,28 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _isGoogleLoading = false;
 
   @override
+  void dispose() {
+    _emailCtrl.dispose();
+    _passwordCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _loginWithGoogle() async {
+    setState(() => _isGoogleLoading = true);
+    final result =
+        await ref.read(authServiceProvider).signInWithGoogle();
+    if (mounted) {
+      setState(() => _isGoogleLoading = false);
+      if (result == null) {
+        showSnackBar(context, 'Google sign-in failed. Please try again.');
+      }
+      // Router will redirect to /home on auth state change
+    }
+  }
+
+  Future<void> _loginWithEmail() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _isLoading = true);
+    final result = await ref
+        .read(authServiceProvider)
+        .signInWithEmailAndPassword(_emailCtrl.text.trim(), _passwordCtrl.text);
