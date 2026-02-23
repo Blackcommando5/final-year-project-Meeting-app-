@@ -42,3 +42,25 @@ class MeetingSummary {
     DateTime? generatedAt,
   }) : generatedAt = generatedAt ?? DateTime.now();
 
+  Map<String, dynamic> toMap() => {
+        'meetingId': meetingId,
+        'overallSummary': overallSummary,
+        'keyPoints': keyPoints,
+        'actionItems': actionItems,
+        'speakerSummaries': speakerSummaries,
+        'generatedAt': generatedAt.millisecondsSinceEpoch,
+        'durationSeconds': durationSeconds,
+      };
+
+  factory MeetingSummary.fromMap(Map<String, dynamic> map) => MeetingSummary(
+        meetingId: map['meetingId'] ?? '',
+        overallSummary: map['overallSummary'] ?? '',
+        keyPoints: List<String>.from(map['keyPoints'] ?? []),
+        actionItems: List<String>.from(map['actionItems'] ?? []),
+        speakerSummaries:
+            Map<String, String>.from(map['speakerSummaries'] ?? {}),
+        durationSeconds: map['durationSeconds'] ?? 0,
+        generatedAt:
+            DateTime.fromMillisecondsSinceEpoch(map['generatedAt'] ?? 0),
+      );
+}
