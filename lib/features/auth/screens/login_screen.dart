@@ -48,3 +48,29 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final result = await ref
         .read(authServiceProvider)
         .signInWithEmailAndPassword(_emailCtrl.text.trim(), _passwordCtrl.text);
+    if (mounted) {
+      setState(() => _isLoading = false);
+      if (result == null) {
+        showSnackBar(
+            context, 'Login failed. Check your email and password.');
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  // Logo
+                  Container(
+                    width: 72,
+                    height: 72,
