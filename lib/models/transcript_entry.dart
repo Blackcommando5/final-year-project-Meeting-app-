@@ -20,3 +20,25 @@ class TranscriptEntry {
         text: map['text'] ?? '',
         timestamp:
             DateTime.fromMillisecondsSinceEpoch(map['timestamp'] ?? 0),
+      );
+}
+
+class MeetingSummary {
+  final String meetingId;
+  final String overallSummary;
+  final List<String> keyPoints;
+  final List<String> actionItems;
+  final Map<String, String> speakerSummaries;
+  final DateTime generatedAt;
+  final int durationSeconds;
+
+  MeetingSummary({
+    required this.meetingId,
+    required this.overallSummary,
+    required this.keyPoints,
+    required this.actionItems,
+    required this.speakerSummaries,
+    required this.durationSeconds,
+    DateTime? generatedAt,
+  }) : generatedAt = generatedAt ?? DateTime.now();
+
