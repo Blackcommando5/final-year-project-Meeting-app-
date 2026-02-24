@@ -118,3 +118,27 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                             if (v == null || v.isEmpty) {
                               return 'Enter your email';
                             }
+                            if (!v.contains('@')) return 'Enter a valid email';
+                            return null;
+                          },
+                        ),
+                        const SizedBox(height: 14),
+                        CustomTextField(
+                          hint: 'Password',
+                          controller: _passwordCtrl,
+                          obscureText: true,
+                          prefixIcon: Icons.lock_outlined,
+                          textInputAction: TextInputAction.next,
+                          validator: (v) {
+                            if (v == null || v.isEmpty) {
+                              return 'Enter a password';
+                            }
+                            if (v.length < 6) {
+                              return 'Password must be at least 6 characters';
+                            }
+                            return null;
+                          },
+                        ),
+                        const SizedBox(height: 14),
+                        CustomTextField(
+                          hint: 'Confirm password',
