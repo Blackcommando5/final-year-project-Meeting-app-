@@ -94,3 +94,27 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   Form(
                     key: _formKey,
                     child: Column(
+                      children: [
+                        CustomTextField(
+                          hint: 'Full name',
+                          controller: _nameCtrl,
+                          prefixIcon: Icons.person_outlined,
+                          textInputAction: TextInputAction.next,
+                          validator: (v) {
+                            if (v == null || v.trim().isEmpty) {
+                              return 'Enter your name';
+                            }
+                            return null;
+                          },
+                        ),
+                        const SizedBox(height: 14),
+                        CustomTextField(
+                          hint: 'Email',
+                          controller: _emailCtrl,
+                          keyboardType: TextInputType.emailAddress,
+                          prefixIcon: Icons.email_outlined,
+                          textInputAction: TextInputAction.next,
+                          validator: (v) {
+                            if (v == null || v.isEmpty) {
+                              return 'Enter your email';
+                            }
