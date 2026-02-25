@@ -162,3 +162,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     await ref.read(authServiceProvider).signOut();
   }
 
+  @override
+  Widget build(BuildContext context) {
+    final userAsync = ref.watch(currentUserDataProvider);
+    final historyAsync = ref.watch(meetingHistoryProvider);
+
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        child: FadeTransition(
+          opacity: _fadeIn,
+          child: RefreshIndicator(
+            onRefresh: () async => ref.invalidate(meetingHistoryProvider),
+            child: CustomScrollView(
+              slivers: [
+                // ── App bar ──────────────────────────────────
+                SliverToBoxAdapter(child: _buildAppBar(userAsync)),
+
+                // ── Greeting ─────────────────────────────────
+                SliverToBoxAdapter(child: _buildGreeting(userAsync)),
+
+                // ── Quick actions ────────────────────────────
+                SliverToBoxAdapter(child: _buildQuickActions()),
+
+                // ── Recent meetings ──────────────────────────
+                SliverToBoxAdapter(
+                    child: _buildHistoryHeader(historyAsync)),
+
