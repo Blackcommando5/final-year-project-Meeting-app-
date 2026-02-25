@@ -353,3 +353,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   }
 
   Widget _buildQuickActions() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+      child: Row(
+        children: [
+          Expanded(
+            child: _QuickActionCard(
+              gradient: AppColors.primaryGradient,
+              icon: Icons.videocam,
+              label: 'New meeting',
+              isLoading: _isCreating,
+              onTap: _createMeeting,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: _QuickActionCard(
+              gradient: const LinearGradient(
+                colors: [Color(0xFF34A853), Color(0xFF57BB6D)],
+              ),
+              icon: Icons.keyboard,
+              label: 'Join meeting',
+              onTap: _showJoinDialog,
+            ),
+          ),
+        ],
+      ),
+    );
