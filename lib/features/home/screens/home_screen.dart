@@ -271,3 +271,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
               itemBuilder: (_) => [
                 PopupMenuItem(
                   enabled: false,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(user?.name ?? '',
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.onSurface)),
+                      Text(user?.email ?? '',
+                          style: const TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textSecondary)),
+                    ],
+                  ),
+                ),
+                const PopupMenuDivider(),
+                const PopupMenuItem(
+                  value: 'history',
+                  child: Row(children: [
+                    Icon(Icons.history, size: 18),
+                    SizedBox(width: 10),
+                    Text('Meeting history'),
+                  ]),
+                ),
+                const PopupMenuItem(
+                  value: 'signout',
+                  child: Row(children: [
+                    Icon(Icons.logout, size: 18, color: AppColors.error),
