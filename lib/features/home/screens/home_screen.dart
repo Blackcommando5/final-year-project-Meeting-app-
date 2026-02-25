@@ -107,3 +107,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     borderSide: BorderSide.none,
                   ),
                 ),
+                onSubmitted: (_) => _joinWithCode(ctrl.text.trim(), ctx),
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: FilledButton(
+                  onPressed: () => _joinWithCode(ctrl.text.trim(), ctx),
+                  style: FilledButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12)),
+                  ),
+                  child: const Text('Join meeting',
+                      style: TextStyle(fontSize: 15)),
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _joinWithCode(String code, BuildContext sheetCtx) async {
+    if (code.isEmpty) return;
+    final uid = ref.read(currentUserIdProvider);
+    if (uid == null) return;
