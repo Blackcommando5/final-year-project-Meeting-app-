@@ -189,3 +189,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 SliverToBoxAdapter(
                     child: _buildHistoryHeader(historyAsync)),
 
+                historyAsync.when(
+                  data: (meetings) => meetings.isEmpty
+                      ? const SliverToBoxAdapter(child: _EmptyHistory())
+                      : SliverList(
+                          delegate: SliverChildBuilderDelegate(
+                            (ctx, i) =>
+                                _MeetingHistoryCard(meeting: meetings[i]),
+                            childCount: meetings.length,
+                          ),
+                        ),
+                  loading: () => const SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsets.all(32),
+                      child: Center(child: CircularProgressIndicator()),
+                    ),
+                  ),
+                  error: (_, __) =>
+                      const SliverToBoxAdapter(child: SizedBox()),
+                ),
+                const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
