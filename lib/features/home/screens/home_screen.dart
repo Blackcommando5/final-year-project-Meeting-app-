@@ -25,3 +25,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   @override
   void initState() {
     super.initState();
+    _animCtrl = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 600));
+    _fadeIn = CurvedAnimation(parent: _animCtrl, curve: Curves.easeOut);
+    _animCtrl.forward();
+  }
+
+  @override
+  void dispose() {
+    _animCtrl.dispose();
+    super.dispose();
+  }
+
+  String get _greeting {
+    final hour = DateTime.now().hour;
+    if (hour < 12) return 'Good morning';
+    if (hour < 17) return 'Good afternoon';
+    return 'Good evening';
+  }
+
+  Future<void> _createMeeting() async {
+    final uid = ref.read(currentUserIdProvider);
+    if (uid == null) return;
+    setState(() => _isCreating = true);
+    HapticFeedback.lightImpact();
+
+    final meeting =
+        await ref.read(meetingServiceProvider).createMeeting(uid);
+
