@@ -53,3 +53,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     final meeting =
         await ref.read(meetingServiceProvider).createMeeting(uid);
 
+    if (mounted) {
+      setState(() => _isCreating = false);
+      if (meeting != null) {
+        context.push('/meeting/${meeting.meetingId}');
+      } else {
+        showSnackBar(context, 'Failed to create meeting. Try again.');
+      }
+    }
+  }
+
+  void _showJoinDialog() {
+    final ctrl = TextEditingController();
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.only(
+            bottom: MediaQuery.of(ctx).viewInsets.bottom),
+        child: Container(
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          ),
+          padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
