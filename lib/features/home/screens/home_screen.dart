@@ -135,3 +135,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     if (code.isEmpty) return;
     final uid = ref.read(currentUserIdProvider);
     if (uid == null) return;
+
+    Navigator.pop(sheetCtx);
+
+    code = code.toUpperCase().trim();
+    final noDash = code.replaceAll('-', '');
+    if (noDash.length == 10 && !code.contains('-')) {
+      code =
+          '${noDash.substring(0, 3)}-${noDash.substring(3, 7)}-${noDash.substring(7, 10)}';
+    }
+
+    final joined =
+        await ref.read(meetingServiceProvider).joinMeeting(code, uid);
+
+    if (mounted) {
+      if (joined) {
+        context.push('/meeting/$code');
+      } else {
+        showSnackBar(
+            context, 'Meeting not found. Check the code and try again.');
+      }
+    }
+  }
+
+  Future<void> _signOut() async {
+    await ref.read(authServiceProvider).signOut();
+  }
+
