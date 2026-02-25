@@ -142,3 +142,27 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         const SizedBox(height: 14),
                         CustomTextField(
                           hint: 'Confirm password',
+                          controller: _confirmCtrl,
+                          obscureText: true,
+                          prefixIcon: Icons.lock_outlined,
+                          textInputAction: TextInputAction.done,
+                          onSubmitted: (_) => _register(),
+                          validator: (v) {
+                            if (v != _passwordCtrl.text) {
+                              return 'Passwords do not match';
+                            }
+                            return null;
+                          },
+                        ),
+                        const SizedBox(height: 24),
+                        PrimaryButton(
+                          label: 'Create account',
+                          onPressed: _register,
+                          isLoading: _isLoading,
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 24),
+                  Row(
