@@ -216,3 +216,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       ),
     );
   }
+
+  Widget _buildAppBar(AsyncValue userAsync) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 12, 12, 0),
+      child: Row(
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              gradient: AppColors.primaryGradient,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child:
+                const Icon(Icons.videocam, color: Colors.white, size: 20),
+          ),
+          const SizedBox(width: 10),
+          const Text(
+            AppConstants.appName,
+            style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 20,
+                color: AppColors.primary),
+          ),
+          const Spacer(),
+          userAsync.when(
+            data: (user) => PopupMenuButton<String>(
+              offset: const Offset(0, 48),
