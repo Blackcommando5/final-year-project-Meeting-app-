@@ -298,3 +298,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                   value: 'signout',
                   child: Row(children: [
                     Icon(Icons.logout, size: 18, color: AppColors.error),
+                    SizedBox(width: 10),
+                    Text('Sign out',
+                        style: TextStyle(color: AppColors.error)),
+                  ]),
+                ),
+              ],
+              onSelected: (v) {
+                if (v == 'signout') _signOut();
+                if (v == 'history') context.push('/history');
+              },
+            ),
+            loading: () => const Padding(
+              padding: EdgeInsets.all(8),
+              child: CircleAvatar(
+                  radius: 18, backgroundColor: AppColors.divider),
+            ),
+            error: (_, __) => const SizedBox(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildGreeting(AsyncValue userAsync) {
+    final firstName = userAsync.asData?.value?.name.split(' ').first ?? '';
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 28, 24, 0),
