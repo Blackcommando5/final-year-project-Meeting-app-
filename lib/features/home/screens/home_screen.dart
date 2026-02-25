@@ -244,3 +244,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
           userAsync.when(
             data: (user) => PopupMenuButton<String>(
               offset: const Offset(0, 48),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12)),
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: CircleAvatar(
+                  radius: 18,
+                  backgroundColor: AppColors.primary,
+                  backgroundImage: user?.profilePic.isNotEmpty == true
+                      ? NetworkImage(user!.profilePic)
+                      : null,
+                  child: user?.profilePic.isEmpty != false
+                      ? Text(
+                          (user?.name.isNotEmpty == true
+                                  ? user!.name[0]
+                                  : '?')
+                              .toUpperCase(),
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600),
+                        )
+                      : null,
+                ),
+              ),
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  enabled: false,
