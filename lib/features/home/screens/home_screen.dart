@@ -544,3 +544,30 @@ class _MeetingHistoryCard extends StatelessWidget {
                               _Badge('AI Summary', AppColors.primary),
                           ],
                         ),
+                        const SizedBox(height: 3),
+                        Text(
+                          '$dateStr · ${meeting.participants.length} participant${meeting.participants.length == 1 ? '' : 's'}',
+                          style: const TextStyle(
+                              color: AppColors.textSecondary, fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.copy,
+                      size: 16, color: AppColors.textTertiary),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Badge extends StatelessWidget {
+  final String text;
+  final Color color;
+  const _Badge(this.text, this.color);
+
+  @override
