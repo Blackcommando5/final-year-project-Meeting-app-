@@ -517,3 +517,30 @@ class _MeetingHistoryCard extends StatelessWidget {
                     child: Icon(
                       Icons.videocam,
                       size: 22,
+                      color: meeting.isActive
+                          ? AppColors.primary
+                          : AppColors.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              meeting.meetingId,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 14,
+                                fontFamily: 'monospace',
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            if (meeting.isActive)
+                              _Badge('Active', AppColors.secondary),
+                            if (hasSummary)
+                              _Badge('AI Summary', AppColors.primary),
+                          ],
+                        ),
