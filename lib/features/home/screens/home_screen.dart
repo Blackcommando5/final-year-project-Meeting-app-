@@ -599,3 +599,30 @@ class _EmptyHistory extends StatelessWidget {
         children: [
           Container(
             width: 72,
+            height: 72,
+            decoration: BoxDecoration(
+              color: AppColors.surfaceVariant,
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.video_call_outlined,
+                size: 36, color: AppColors.textTertiary),
+          ),
+          const SizedBox(height: 16),
+          const Text(
+            'No recent meetings',
+            style: TextStyle(
+                color: AppColors.textSecondary,
+                fontWeight: FontWeight.w600,
+                fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            'Start or join a meeting to see it here',
+            style:
+                TextStyle(color: AppColors.textTertiary, fontSize: 13),
+          ),
+        ],
+      ),
+    );
+  }
+}
