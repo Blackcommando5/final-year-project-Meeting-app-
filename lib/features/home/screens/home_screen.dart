@@ -408,3 +408,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         ],
       ),
     );
+  }
+}
+
+// ─── Quick action card ──────────────────────────────────────────────────────
+
+class _QuickActionCard extends StatelessWidget {
+  final LinearGradient gradient;
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+  final bool isLoading;
+
+  const _QuickActionCard({
+    required this.gradient,
+    required this.icon,
+    required this.label,
+    this.onTap,
+    this.isLoading = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      borderRadius: BorderRadius.circular(16),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: isLoading ? null : onTap,
