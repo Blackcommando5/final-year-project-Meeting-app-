@@ -380,3 +380,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         ],
       ),
     );
+  }
+
+  Widget _buildHistoryHeader(AsyncValue<List<MeetingModel>> historyAsync) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 28, 24, 12),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const Text(
+            'Recent meetings',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              color: AppColors.onSurface,
+            ),
+          ),
+          if (historyAsync.asData?.value.isNotEmpty == true)
+            GestureDetector(
+              onTap: () => context.push('/history'),
+              child: const Text(
+                'View all',
+                style: TextStyle(
+                    color: AppColors.primary, fontWeight: FontWeight.w500),
+              ),
+            ),
+        ],
+      ),
+    );
