@@ -462,3 +462,30 @@ class _QuickActionCard extends StatelessWidget {
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 15,
+                      fontWeight: FontWeight.w600)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─── Meeting history card ───────────────────────────────────────────────────
+
+class _MeetingHistoryCard extends StatelessWidget {
+  final MeetingModel meeting;
+  const _MeetingHistoryCard({required this.meeting});
+
+  @override
+  Widget build(BuildContext context) {
+    final dateStr =
+        DateFormat('MMM d, y · h:mm a').format(meeting.createdAt);
+    final hasSummary = meeting.summary != null;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
