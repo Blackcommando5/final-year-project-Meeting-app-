@@ -21,3 +21,26 @@ class AuthService {
           await GoogleSignIn.instance.authenticate();
       final GoogleSignInAuthentication googleAuth =
           googleUser.authentication;
+
+      // google_sign_in 7.x only exposes idToken; accessToken is optional for Firebase
+      final AuthCredential credential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+      );
+      final UserCredential userCredential =
+          await _auth.signInWithCredential(credential);
+      await _saveUser(userCredential.user);
+      return userCredential;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  Future<UserCredential?> signInWithEmailAndPassword(
+      String email, String password) async {
+    try {
+      final UserCredential userCredential =
+          await _auth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      return userCredential;
