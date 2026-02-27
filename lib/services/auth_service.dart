@@ -68,3 +68,26 @@ class AuthService {
   Future<void> signOut() async {
     try {
       await _init();
+      await GoogleSignIn.instance.signOut();
+    } catch (_) {}
+    await _auth.signOut();
+  }
+
+  Future<void> _saveUser(User? user) async {
+    if (user == null) return;
+    final userModel = UserModel(
+      userId: user.uid,
+      name: user.displayName ?? '',
+      email: user.email ?? '',
+      profilePic: user.photoURL ?? '',
+      createdAt: DateTime.now(),
+      lastSeen: DateTime.now(),
+    );
+    await _firestore
+        .collection('users')
+        .doc(user.uid)
+        .set(userModel.toMap(), SetOptions(merge: true));
+  }
+
+  Stream<User?> get authStateChanges => _auth.authStateChanges();
+}
