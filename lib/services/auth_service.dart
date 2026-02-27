@@ -44,3 +44,27 @@ class AuthService {
         password: password,
       );
       return userCredential;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  Future<UserCredential?> signUpWithEmailAndPassword(
+      String email, String password, String name) async {
+    try {
+      final UserCredential userCredential =
+          await _auth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      await userCredential.user?.updateDisplayName(name);
+      await _saveUser(userCredential.user);
+      return userCredential;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  Future<void> signOut() async {
+    try {
+      await _init();
