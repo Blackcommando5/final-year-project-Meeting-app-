@@ -114,3 +114,26 @@ class DeepgramService {
           ));
         }
       }
+    } catch (_) {}
+  }
+
+  /// Send raw PCM audio data to Deepgram.
+  void sendAudio(Uint8List audioData) {
+    if (!_isConnected || _channel == null) return;
+    try {
+      _channel!.sink.add(audioData);
+    } catch (_) {}
+  }
+
+  /// Disconnect from Deepgram.
+  Future<void> disconnect() async {
+    _isConnected = false;
+    try {
+      _channel?.sink.add(jsonEncode({'type': 'CloseStream'}));
+      await _channel?.sink.close();
+    } catch (_) {}
+    _channel = null;
+    await _resultController?.close();
+    _resultController = null;
+  }
+}
