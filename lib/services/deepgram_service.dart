@@ -91,3 +91,26 @@ class DeepgramService {
       if (json['type'] == 'Results') {
         final isFinal = json['is_final'] as bool? ?? false;
         final channel = json['channel'] as Map<String, dynamic>?;
+        if (channel == null) return;
+
+        final alternatives = channel['alternatives'] as List?;
+        if (alternatives == null || alternatives.isEmpty) return;
+
+        final alt = alternatives[0] as Map<String, dynamic>;
+        final transcript = alt['transcript'] as String? ?? '';
+
+        // Extract speaker from words (diarization)
+        int speakerIndex = 0;
+        final words = alt['words'] as List?;
+        if (words != null && words.isNotEmpty) {
+          speakerIndex = (words[0]['speaker'] as int?) ?? 0;
+        }
+
+        if (transcript.isNotEmpty) {
+          _resultController?.add(DeepgramResult(
+            transcript: transcript,
+            speakerIndex: speakerIndex,
+            isFinal: isFinal,
+          ));
+        }
+      }
