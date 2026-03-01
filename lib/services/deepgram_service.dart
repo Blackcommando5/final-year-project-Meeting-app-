@@ -44,3 +44,27 @@ class DeepgramService {
 
     _resultController = StreamController<DeepgramResult>.broadcast();
 
+    final url =
+      'wss://api.deepgram.com/v1/listen'
+      '?encoding=$encoding'
+      '&sample_rate=$sampleRate'
+      '&channels=$channels'
+      '&language=$language'
+      '&model=nova-3'
+      '&punctuate=true'
+      '&interim_results=true'
+      '&endpointing=300'
+      '&diarize=$diarize'
+      '&smart_format=true';
+
+    try {
+      _channel = IOWebSocketChannel.connect(
+        Uri.parse(url),
+        headers: {
+          'Authorization': 'Token $_apiKey',
+        },
+      );
+
+      await _channel!.ready;
+      _isConnected = true;
+
