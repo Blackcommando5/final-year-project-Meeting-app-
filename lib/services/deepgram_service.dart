@@ -68,3 +68,26 @@ class DeepgramService {
       await _channel!.ready;
       _isConnected = true;
 
+      _channel!.stream.listen(
+        (message) => _handleMessage(message),
+        onError: (error) {
+          _isConnected = false;
+          _resultController?.addError(error);
+        },
+        onDone: () {
+          _isConnected = false;
+        },
+      );
+    } catch (e) {
+      _isConnected = false;
+      _resultController?.addError(e);
+    }
+  }
+
+  void _handleMessage(dynamic message) {
+    try {
+      final json = jsonDecode(message as String) as Map<String, dynamic>;
+
+      if (json['type'] == 'Results') {
+        final isFinal = json['is_final'] as bool? ?? false;
+        final channel = json['channel'] as Map<String, dynamic>?;
