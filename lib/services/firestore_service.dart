@@ -24,3 +24,30 @@ class FirestoreService {
         .doc(uid)
         .snapshots()
         .map((doc) => doc.exists ? UserModel.fromMap(doc.data()!) : null);
+  }
+
+  Future<void> updateLastSeen(String uid) async {
+    await _firestore.collection('users').doc(uid).update({
+      'lastSeen': DateTime.now().millisecondsSinceEpoch,
+    });
+  }
+
+  // ─── Meetings ─────────────────────────────────────────────────────────────
+
+  Future<MeetingModel?> getMeetingById(String meetingId) async {
+    try {
+      final doc =
+          await _firestore.collection('meetings').doc(meetingId).get();
+      if (!doc.exists) return null;
+      return MeetingModel.fromMap(doc.data()!);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  Stream<List<MeetingModel>> getMeetingHistory(String userId) {
+    return _firestore
+        .collection('meetings')
+        .where('participants', arrayContains: userId)
+        .orderBy('createdAt', descending: true)
+        .limit(30)
