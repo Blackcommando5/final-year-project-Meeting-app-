@@ -18,3 +18,23 @@ class MeetingService {
         meetingId: meetingId,
         hostId: hostId,
         createdAt: DateTime.now(),
+        participants: [hostId],
+        isActive: true,
+      );
+      await _firestore
+          .collection('meetings')
+          .doc(meetingId)
+          .set(meeting.toMap());
+      return meeting;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /// Adds a participant to an existing meeting.
+  Future<bool> joinMeeting(String meetingId, String userId) async {
+    try {
+      final doc =
+          await _firestore.collection('meetings').doc(meetingId).get();
+      if (!doc.exists) return false;
+
