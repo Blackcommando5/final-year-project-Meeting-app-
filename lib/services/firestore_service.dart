@@ -51,3 +51,30 @@ class FirestoreService {
         .where('participants', arrayContains: userId)
         .orderBy('createdAt', descending: true)
         .limit(30)
+        .snapshots()
+        .map((snap) =>
+            snap.docs.map((d) => MeetingModel.fromMap(d.data())).toList());
+  }
+
+  Future<void> addParticipant(String meetingId, String userId) async {
+    await _firestore.collection('meetings').doc(meetingId).update({
+      'participants': FieldValue.arrayUnion([userId]),
+    });
+  }
+
+  Future<void> endMeeting(String meetingId) async {
+    await _firestore.collection('meetings').doc(meetingId).update({
+      'isActive': false,
+      'endedAt': DateTime.now().millisecondsSinceEpoch,
+    });
+  }
+
+  // ─── Live Insights ──────────────────────────────────────────────────────
+
+  /// Save live AI insight for a meeting (all participants see the same one).
+  Future<void> saveLiveInsight(
+      String meetingId, Map<String, dynamic> insight) async {
+    await _firestore
+        .collection('meetings')
+        .doc(meetingId)
+        .collection('insights')
