@@ -25,3 +25,30 @@ class NvidiaAiService {
       body: jsonEncode({
         'model': _model,
         'messages': [
+          {'role': 'system', 'content': systemPrompt},
+          {'role': 'user', 'content': userPrompt},
+        ],
+        'temperature': temperature,
+        'max_tokens': maxTokens,
+      }),
+    );
+
+    if (response.statusCode != 200) {
+      throw Exception(
+          'NVIDIA API error: ${response.statusCode} ${response.body}');
+    }
+
+    final data = jsonDecode(response.body);
+    final content = data['choices'][0]['message']['content'] as String;
+
+    // Extract JSON from response (handle markdown code blocks)
+    final jsonStr = _extractJson(content);
+    return jsonDecode(jsonStr) as Map<String, dynamic>;
+  }
+
+  /// Extract JSON from a response that may be wrapped in markdown code blocks.
+  String _extractJson(String content) {
+    // Try to find JSON in code blocks first
+    final codeBlockMatch =
+        RegExp(r'```(?:json)?\s*([\s\S]*?)```').firstMatch(content);
+    if (codeBlockMatch != null) {
