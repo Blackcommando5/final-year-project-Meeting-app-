@@ -38,3 +38,23 @@ class MeetingService {
           await _firestore.collection('meetings').doc(meetingId).get();
       if (!doc.exists) return false;
 
+      await _firestore.collection('meetings').doc(meetingId).update({
+        'participants': FieldValue.arrayUnion([userId]),
+        'isActive': true,
+      });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /// Marks the meeting as ended.
+  Future<void> endMeeting(String meetingId) async {
+    try {
+      await _firestore.collection('meetings').doc(meetingId).update({
+        'isActive': false,
+        'endedAt': DateTime.now().millisecondsSinceEpoch,
+      });
+    } catch (_) {}
+  }
+}
