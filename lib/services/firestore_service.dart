@@ -78,3 +78,29 @@ class FirestoreService {
         .collection('meetings')
         .doc(meetingId)
         .collection('insights')
+        .doc('latest')
+        .set(insight);
+  }
+
+  // ─── Chat ─────────────────────────────────────────────────────────────────
+
+  Future<void> sendMessage(String meetingId, MessageModel message) async {
+    await _firestore
+        .collection('meetings')
+        .doc(meetingId)
+        .collection('messages')
+        .doc(message.messageId)
+        .set(message.toMap());
+  }
+
+  Stream<List<MessageModel>> getMessages(String meetingId) {
+    return _firestore
+        .collection('meetings')
+        .doc(meetingId)
+        .collection('messages')
+        .orderBy('timestamp', descending: false)
+        .snapshots()
+        .map((snap) =>
+            snap.docs.map((d) => MessageModel.fromMap(d.data())).toList());
+  }
+}
