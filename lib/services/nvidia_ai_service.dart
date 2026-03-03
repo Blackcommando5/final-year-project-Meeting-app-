@@ -213,3 +213,29 @@ Rules:
       return item.toString();
     }).toList();
 
+    return MeetingSummary(
+      meetingId: meetingId,
+      overallSummary: json['overall_summary'] ?? 'No summary available.',
+      keyPoints: List<String>.from(json['key_points'] ?? []),
+      actionItems: List<String>.from(actionItems),
+      speakerSummaries:
+          Map<String, String>.from(json['speaker_summaries'] ?? {}),
+      durationSeconds: durationSeconds,
+    );
+  }
+}
+
+// ─── Live Insight Model ──────────────────────────────────────────────────────
+
+class ExtractedTask {
+  final String task;
+  final String assignee;
+  final String priority;
+
+  ExtractedTask({
+    required this.task,
+    required this.assignee,
+    this.priority = 'medium',
+  });
+
+  Map<String, dynamic> toMap() => {
