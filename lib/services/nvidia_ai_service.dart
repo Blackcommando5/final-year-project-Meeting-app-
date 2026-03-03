@@ -78,3 +78,30 @@ class NvidiaAiService {
     final systemPrompt =
         'You are a real-time meeting assistant. Analyze the ongoing meeting transcript and provide a brief live summary and extract any tasks or action items mentioned. Be concise — this updates live during the meeting. Always respond in valid JSON.';
 
+    final userPrompt = '''
+Meeting in progress ($elapsedMin min elapsed, ${speakers.length} participants: ${speakers.join(', ')}).
+
+${previousSummary != null ? 'PREVIOUS SUMMARY:\n$previousSummary\n' : ''}
+RECENT TRANSCRIPT:
+$recentTranscript
+
+Respond with this JSON:
+{
+  "live_summary": "A concise 1-3 sentence summary of what's being discussed RIGHT NOW.",
+  "topics": ["topic 1", "topic 2"],
+  "tasks": [
+    {
+      "task": "Description of the task or action item",
+      "assignee": "Person name or 'Unassigned'",
+      "priority": "high/medium/low"
+    }
+  ],
+  "decisions": ["Any decisions made so far"]
+}
+
+Rules:
+- Keep live_summary very brief (1-3 sentences)
+- List 1-4 current topics
+- Extract ALL tasks/action items mentioned, with assignees if stated
+- List any decisions that were made
+- If no tasks or decisions, return empty arrays
