@@ -1,0 +1,28 @@
+import 'dart:async';
+
+import 'package:agora_rtc_engine/agora_rtc_engine.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:gmeeting/core/constants/constants.dart';
+import 'package:gmeeting/core/utils/utils.dart';
+import 'package:gmeeting/features/chat/widgets/chat_panel.dart';
+import 'package:gmeeting/features/meeting/screens/meeting_summary_screen.dart';
+import 'package:gmeeting/features/meeting/widgets/live_insights_panel.dart';
+import 'package:gmeeting/features/meeting/widgets/subtitle_overlay.dart';
+import 'package:gmeeting/providers/auth_provider.dart';
+import 'package:gmeeting/providers/meeting_provider.dart';
+import 'package:gmeeting/services/firestore_service.dart';
+import 'package:gmeeting/services/nvidia_ai_service.dart';
+import 'package:gmeeting/services/transcript_collector.dart';
+import 'package:permission_handler/permission_handler.dart';
+
+class MeetingScreen extends ConsumerStatefulWidget {
+  final String meetingId;
+  const MeetingScreen({super.key, required this.meetingId});
+
+  @override
+  ConsumerState<MeetingScreen> createState() => _MeetingScreenState();
+}
+
