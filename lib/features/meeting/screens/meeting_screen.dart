@@ -82,3 +82,31 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
     if (AppConstants.agoraAppId == 'YOUR_AGORA_APP_ID') {
       if (mounted) {
         showSnackBar(context,
+            '⚠️ Set your Agora App ID in constants.dart to enable video.');
+      }
+    }
+
+    final engine = createAgoraRtcEngine();
+    _engine = engine;
+
+    await engine.initialize(RtcEngineContext(
+      appId: AppConstants.agoraAppId,
+    ));
+
+    // Allow mic sharing with speech recognition
+    await engine.setAudioProfile(
+      profile: AudioProfileType.audioProfileDefault,
+      scenario: AudioScenarioType.audioScenarioChatroom,
+    );
+
+    engine.registerEventHandler(RtcEngineEventHandler(
+      onJoinChannelSuccess: (connection, elapsed) {
+        if (mounted) setState(() => _isInitialized = true);
+      },
+      onUserJoined: (connection, remoteUid, elapsed) {
+        if (mounted) setState(() => _remoteUids.add(remoteUid));
+      },
+      onUserOffline: (connection, remoteUid, reason) {
+        if (mounted) setState(() => _remoteUids.remove(remoteUid));
+      },
+      onLeaveChannel: (connection, stats) {
