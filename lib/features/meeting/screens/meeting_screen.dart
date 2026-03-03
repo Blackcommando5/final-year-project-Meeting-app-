@@ -54,3 +54,31 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
     _startDurationTimer();
     // Set current user's name for transcript speaker labels
     final userData = ref.read(currentUserDataProvider).asData?.value;
+    if (userData != null) {
+      _transcript.setSpeakerName(0, userData.name);
+    }
+  }
+
+  void _startDurationTimer() {
+    _durationTimer =
+        Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() => _secondsElapsed++);
+    });
+  }
+
+  String get _formattedDuration {
+    final h = _secondsElapsed ~/ 3600;
+    final m = (_secondsElapsed % 3600) ~/ 60;
+    final s = _secondsElapsed % 60;
+    if (h > 0) {
+      return '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
+    }
+    return '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
+  }
+
+  Future<void> _initAgora() async {
+    await [Permission.camera, Permission.microphone].request();
+
+    if (AppConstants.agoraAppId == 'YOUR_AGORA_APP_ID') {
+      if (mounted) {
+        showSnackBar(context,
