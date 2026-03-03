@@ -22,3 +22,28 @@ class TranscriptCollector {
 
     // Merge with previous entry if same speaker and within 3 seconds
     if (_entries.isNotEmpty && _entries.last.speaker == speaker) {
+      final last = _entries.last;
+      final gap = DateTime.now().difference(last.timestamp).inSeconds;
+      if (gap < 3) {
+        _entries[_entries.length - 1] = TranscriptEntry(
+          speaker: speaker,
+          text: '${last.text} $text',
+          timestamp: last.timestamp,
+        );
+        return;
+      }
+    }
+
+    _entries.add(TranscriptEntry(speaker: speaker, text: text));
+  }
+
+  /// Get all unique speakers.
+  List<String> get speakers {
+    return _entries.map((e) => e.speaker).toSet().toList();
+  }
+
+  /// Get entries for a specific speaker.
+  List<TranscriptEntry> entriesForSpeaker(String speaker) {
+    return _entries.where((e) => e.speaker == speaker).toList();
+  }
+
