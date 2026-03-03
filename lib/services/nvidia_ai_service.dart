@@ -239,3 +239,30 @@ class ExtractedTask {
   });
 
   Map<String, dynamic> toMap() => {
+        'task': task,
+        'assignee': assignee,
+        'priority': priority,
+      };
+
+  factory ExtractedTask.fromMap(Map<String, dynamic> map) => ExtractedTask(
+        task: map['task'] ?? '',
+        assignee: map['assignee'] ?? 'Unassigned',
+        priority: map['priority'] ?? 'medium',
+      );
+}
+
+class LiveInsight {
+  final String meetingId;
+  final String liveSummary;
+  final List<String> topics;
+  final List<ExtractedTask> tasks;
+  final List<String> decisions;
+  final int elapsedSeconds;
+  final DateTime generatedAt;
+
+  LiveInsight({
+    required this.meetingId,
+    required this.liveSummary,
+    required this.topics,
+    required this.tasks,
+    required this.decisions,
