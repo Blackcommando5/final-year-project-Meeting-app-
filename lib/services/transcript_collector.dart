@@ -47,3 +47,27 @@ class TranscriptCollector {
     return _entries.where((e) => e.speaker == speaker).toList();
   }
 
+  /// Build a formatted transcript string for AI processing.
+  String buildFullTranscript() {
+    if (_entries.isEmpty) return '';
+
+    final buffer = StringBuffer();
+    for (final entry in _entries) {
+      final time = '${entry.timestamp.hour.toString().padLeft(2, '0')}:'
+          '${entry.timestamp.minute.toString().padLeft(2, '0')}:'
+          '${entry.timestamp.second.toString().padLeft(2, '0')}';
+      buffer.writeln('[$time] ${entry.speaker}: ${entry.text}');
+    }
+    return buffer.toString();
+  }
+
+  /// Check if there's enough content to summarize.
+  bool get hasContent => _entries.isNotEmpty;
+
+  int get entryCount => _entries.length;
+
+  void clear() {
+    _entries.clear();
+    _speakerNames.clear();
+  }
+}
