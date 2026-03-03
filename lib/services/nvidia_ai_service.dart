@@ -159,3 +159,30 @@ Respond with this JSON structure:
   "overall_summary": "A concise 2-4 sentence summary of the entire meeting.",
   "key_points": ["key point 1", "key point 2"],
   "action_items": [
+    {
+      "task": "Detailed description of the task",
+      "assignee": "Person name or 'Unassigned'",
+      "priority": "high/medium/low",
+      "deadline": "Any mentioned deadline or 'Not specified'"
+    }
+  ],
+  "decisions": ["Decision 1", "Decision 2"],
+  "speaker_summaries": {
+    "${speakers.isNotEmpty ? speakers.first : 'Speaker 1'}": "What this person mainly discussed/contributed"
+  }
+}
+
+Rules:
+- Keep overall_summary to 2-4 sentences max
+- List 3-7 key points
+- Extract ALL action items with assignees, priority, and deadlines if mentioned
+- List all decisions made during the meeting
+- For each speaker, write 1-2 sentences about their main contributions
+- If no action items, return an empty array
+- Be factual, don't invent information not in the transcript
+''';
+
+    final json = await _callApi(
+      systemPrompt: systemPrompt,
+      userPrompt: userPrompt,
+      temperature: 0.3,
