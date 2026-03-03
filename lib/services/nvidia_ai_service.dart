@@ -186,3 +186,30 @@ Rules:
       systemPrompt: systemPrompt,
       userPrompt: userPrompt,
       temperature: 0.3,
+      maxTokens: 2048,
+    );
+
+    // Parse action items — handle both string and object formats
+    final rawActions = json['action_items'] as List? ?? [];
+    final actionItems = rawActions.map((item) {
+      if (item is String) return item;
+      if (item is Map<String, dynamic>) {
+        final task = item['task'] ?? '';
+        final assignee = item['assignee'] ?? 'Unassigned';
+        final priority = item['priority'] ?? '';
+        final deadline = item['deadline'] ?? '';
+        final parts = <String>[task];
+        if (assignee != 'Unassigned' && assignee.toString().isNotEmpty) {
+          parts.add('(Assigned to: $assignee)');
+        }
+        if (priority.toString().isNotEmpty) {
+          parts.add('[${priority.toString().toUpperCase()}]');
+        }
+        if (deadline != 'Not specified' && deadline.toString().isNotEmpty) {
+          parts.add('Due: $deadline');
+        }
+        return parts.join(' ');
+      }
+      return item.toString();
+    }).toList();
+
