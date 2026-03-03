@@ -110,3 +110,31 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
         if (mounted) setState(() => _remoteUids.remove(remoteUid));
       },
       onLeaveChannel: (connection, stats) {
+        if (mounted) setState(() => _remoteUids.clear());
+      },
+      onError: (err, msg) {
+        if (mounted) showSnackBar(context, 'Agora error: $msg');
+      },
+    ));
+
+    await engine.enableVideo();
+    await engine.startPreview();
+
+    await engine.joinChannel(
+      token: '',
+      channelId: widget.meetingId,
+      uid: 0,
+      options: const ChannelMediaOptions(
+        channelProfile: ChannelProfileType.channelProfileCommunication,
+        clientRoleType: ClientRoleType.clientRoleBroadcaster,
+        publishCameraTrack: true,
+        publishMicrophoneTrack: true,
+        autoSubscribeAudio: true,
+        autoSubscribeVideo: true,
+      ),
+    );
+
+    if (mounted) {
+      setState(() => _isInitialized = true);
+      _scheduleHideControls();
+    }
