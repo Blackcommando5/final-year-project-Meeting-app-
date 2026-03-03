@@ -132,3 +132,30 @@ Rules:
       decisions: List<String>.from(json['decisions'] ?? []),
       elapsedSeconds: elapsedSeconds,
     );
+  }
+
+  // ─── Full Post-Meeting Summary ───────────────────────────────────────────
+
+  /// Generate a comprehensive meeting summary after the meeting ends.
+  Future<MeetingSummary> generateSummary({
+    required String meetingId,
+    required String transcript,
+    required List<String> speakers,
+    required int durationSeconds,
+  }) async {
+    final durationMin = (durationSeconds / 60).ceil();
+
+    final systemPrompt =
+        'You are a professional meeting summarizer. Analyze meeting transcripts and provide structured summaries with detailed task extraction. Always respond in valid JSON.';
+
+    final userPrompt = '''
+Analyze this completed meeting transcript ($durationMin minutes, ${speakers.length} participants: ${speakers.join(', ')}).
+
+TRANSCRIPT:
+$transcript
+
+Respond with this JSON structure:
+{
+  "overall_summary": "A concise 2-4 sentence summary of the entire meeting.",
+  "key_points": ["key point 1", "key point 2"],
+  "action_items": [
