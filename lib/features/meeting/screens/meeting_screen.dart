@@ -138,3 +138,31 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
       setState(() => _isInitialized = true);
       _scheduleHideControls();
     }
+  }
+
+  void _scheduleHideControls() {
+    _hideControlsTimer?.cancel();
+    _hideControlsTimer = Timer(const Duration(seconds: 4), () {
+      if (mounted) setState(() => _showControls = false);
+    });
+  }
+
+  void _onTapScreen() {
+    setState(() => _showControls = true);
+    _scheduleHideControls();
+  }
+
+  Future<void> _toggleMic() async {
+    setState(() => _isMicMuted = !_isMicMuted);
+    await _engine?.muteLocalAudioStream(_isMicMuted);
+  }
+
+  Future<void> _toggleCamera() async {
+    setState(() => _isCameraOff = !_isCameraOff);
+    await _engine?.muteLocalVideoStream(_isCameraOff);
+  }
+
+  Future<void> _switchCamera() async {
+    await _engine?.switchCamera();
+  }
+
