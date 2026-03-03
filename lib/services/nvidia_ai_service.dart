@@ -266,3 +266,30 @@ class LiveInsight {
     required this.topics,
     required this.tasks,
     required this.decisions,
+    required this.elapsedSeconds,
+    DateTime? generatedAt,
+  }) : generatedAt = generatedAt ?? DateTime.now();
+
+  Map<String, dynamic> toMap() => {
+        'meetingId': meetingId,
+        'liveSummary': liveSummary,
+        'topics': topics,
+        'tasks': tasks.map((t) => t.toMap()).toList(),
+        'decisions': decisions,
+        'elapsedSeconds': elapsedSeconds,
+        'generatedAt': generatedAt.millisecondsSinceEpoch,
+      };
+
+  factory LiveInsight.fromMap(Map<String, dynamic> map) => LiveInsight(
+        meetingId: map['meetingId'] ?? '',
+        liveSummary: map['liveSummary'] ?? '',
+        topics: List<String>.from(map['topics'] ?? []),
+        tasks: (map['tasks'] as List? ?? [])
+            .map((t) => ExtractedTask.fromMap(t as Map<String, dynamic>))
+            .toList(),
+        decisions: List<String>.from(map['decisions'] ?? []),
+        elapsedSeconds: map['elapsedSeconds'] ?? 0,
+        generatedAt:
+            DateTime.fromMillisecondsSinceEpoch(map['generatedAt'] ?? 0),
+      );
+}
