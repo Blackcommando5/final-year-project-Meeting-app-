@@ -105,3 +105,30 @@ Rules:
 - Extract ALL tasks/action items mentioned, with assignees if stated
 - List any decisions that were made
 - If no tasks or decisions, return empty arrays
+- Be factual, don't invent information
+''';
+
+    final json = await _callApi(
+      systemPrompt: systemPrompt,
+      userPrompt: userPrompt,
+      temperature: 0.2,
+      maxTokens: 1024,
+    );
+
+    final tasks = (json['tasks'] as List? ?? []).map((t) {
+      final taskMap = t as Map<String, dynamic>;
+      return ExtractedTask(
+        task: taskMap['task'] ?? '',
+        assignee: taskMap['assignee'] ?? 'Unassigned',
+        priority: taskMap['priority'] ?? 'medium',
+      );
+    }).toList();
+
+    return LiveInsight(
+      meetingId: meetingId,
+      liveSummary: json['live_summary'] ?? 'Meeting in progress...',
+      topics: List<String>.from(json['topics'] ?? []),
+      tasks: tasks,
+      decisions: List<String>.from(json['decisions'] ?? []),
+      elapsedSeconds: elapsedSeconds,
+    );
