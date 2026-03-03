@@ -26,3 +26,31 @@ class MeetingScreen extends ConsumerStatefulWidget {
   ConsumerState<MeetingScreen> createState() => _MeetingScreenState();
 }
 
+class _MeetingScreenState extends ConsumerState<MeetingScreen> {
+  RtcEngine? _engine;
+  bool _isInitialized = false;
+  bool _isMicMuted = false;
+  bool _isCameraOff = false;
+  bool _showControls = true;
+  bool _isEndingCall = false;
+  bool _isCaptionsOn = false;
+  bool _showInsights = false;
+  final List<int> _remoteUids = [];
+  final TranscriptCollector _transcript = TranscriptCollector();
+  final NvidiaAiService _nvidiaAi = NvidiaAiService();
+  final FirestoreService _firestoreService = FirestoreService();
+  Timer? _hideControlsTimer;
+  Timer? _durationTimer;
+  Timer? _insightTimer;
+  int _secondsElapsed = 0;
+  int _lastInsightEntryCount = 0;
+  String? _lastSummary;
+  bool _isGeneratingInsight = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _initAgora();
+    _startDurationTimer();
+    // Set current user's name for transcript speaker labels
+    final userData = ref.read(currentUserDataProvider).asData?.value;
