@@ -52,3 +52,29 @@ class NvidiaAiService {
     final codeBlockMatch =
         RegExp(r'```(?:json)?\s*([\s\S]*?)```').firstMatch(content);
     if (codeBlockMatch != null) {
+      return codeBlockMatch.group(1)!.trim();
+    }
+    // Otherwise try to find raw JSON
+    final jsonMatch =
+        RegExp(r'\{[\s\S]*\}').firstMatch(content);
+    if (jsonMatch != null) {
+      return jsonMatch.group(0)!;
+    }
+    return content;
+  }
+
+  // ─── Live Insights (called periodically during meeting) ──────────────────
+
+  /// Generate a brief live summary + extract tasks from recent transcript.
+  Future<LiveInsight> generateLiveInsight({
+    required String meetingId,
+    required String recentTranscript,
+    required List<String> speakers,
+    required int elapsedSeconds,
+    String? previousSummary,
+  }) async {
+    final elapsedMin = (elapsedSeconds / 60).ceil();
+
+    final systemPrompt =
+        'You are a real-time meeting assistant. Analyze the ongoing meeting transcript and provide a brief live summary and extract any tasks or action items mentioned. Be concise — this updates live during the meeting. Always respond in valid JSON.';
+
