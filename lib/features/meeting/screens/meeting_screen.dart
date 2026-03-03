@@ -166,3 +166,31 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
     await _engine?.switchCamera();
   }
 
+  void _toggleCaptions() {
+    setState(() => _isCaptionsOn = !_isCaptionsOn);
+    if (_isCaptionsOn) {
+      _startInsightTimer();
+    } else {
+      _insightTimer?.cancel();
+    }
+  }
+
+  void _toggleInsights() {
+    setState(() => _showInsights = !_showInsights);
+  }
+
+  /// Start periodic live insight generation (every 60 seconds).
+  void _startInsightTimer() {
+    _insightTimer?.cancel();
+    _insightTimer = Timer.periodic(const Duration(seconds: 60), (_) {
+      _generateLiveInsight();
+    });
+  }
+
+  /// Generate a live insight from current transcript and push to Firestore.
+  Future<void> _generateLiveInsight() async {
+    if (_isGeneratingInsight) return;
+    if (!_transcript.hasContent) return;
+    if (_transcript.entryCount <= _lastInsightEntryCount) return;
+
+    _isGeneratingInsight = true;
