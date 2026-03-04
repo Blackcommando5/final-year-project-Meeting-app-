@@ -531,3 +531,31 @@ class _TopBar extends StatelessWidget {
               onTap: onCopy,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.link, color: Colors.white70, size: 16),
+                  const SizedBox(width: 6),
+                  Text(
+                    meetingId,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 13,
+                      fontFamily: 'monospace',
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  const Icon(Icons.copy, color: Colors.white54, size: 12),
+                ],
+              ),
+            ),
+          ),
+          // Participant count
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            margin: const EdgeInsets.only(right: 8),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
