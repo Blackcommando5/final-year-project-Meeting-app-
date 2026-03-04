@@ -559,3 +559,31 @@ class _TopBar extends StatelessWidget {
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.people, color: Colors.white70, size: 14),
+                const SizedBox(width: 4),
+                Text('$participantCount',
+                    style: const TextStyle(
+                        color: Colors.white, fontSize: 12)),
+              ],
+            ),
+          ),
+          // CC indicator
+          if (isCaptionsOn)
+            Container(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              margin: const EdgeInsets.only(right: 8),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.8),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Text('CC',
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600)),
+            ),
+          // Duration
+          Container(
+            padding:
