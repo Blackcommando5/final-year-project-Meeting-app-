@@ -363,3 +363,31 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
                   onInsights: _toggleInsights,
                   onChat: _openChat,
                   onParticipants: _showParticipants,
+                  onEndCall: _endCall,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLoading() {
+    return const Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CircularProgressIndicator(color: Colors.white),
+          SizedBox(height: 16),
+          Text('Joining meeting…',
+              style: TextStyle(color: Colors.white70, fontSize: 14)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildVideoArea() {
+    final totalParticipants = 1 + _remoteUids.length;
+
+    if (_remoteUids.isEmpty) {
