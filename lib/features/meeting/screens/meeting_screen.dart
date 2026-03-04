@@ -279,3 +279,31 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
       context: context,
       backgroundColor: AppColors.meetingCard,
       shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
+      builder: (_) => _ParticipantsSheet(participants: participants),
+    );
+  }
+
+  @override
+  void dispose() {
+    _hideControlsTimer?.cancel();
+    _durationTimer?.cancel();
+    _insightTimer?.cancel();
+    try {
+      _engine?.leaveChannel();
+      _engine?.release();
+    } catch (_) {}
+    super.dispose();
+  }
+
+  // ─── Build ────────────────────────────────────────────────────────────────
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.meetingBg,
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: _onTapScreen,
+        child: Stack(
+          children: [
