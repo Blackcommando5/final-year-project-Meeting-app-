@@ -251,3 +251,31 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
     }
   }
 
+  void _copyMeetingCode() {
+    Clipboard.setData(ClipboardData(text: widget.meetingId));
+    showSnackBar(context, 'Meeting code copied!');
+  }
+
+  void _openChat() {
+    final userData = ref.read(currentUserDataProvider).asData?.value;
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => ChatPanel(
+        meetingId: widget.meetingId,
+        currentUserId: ref.read(currentUserIdProvider) ?? '',
+        currentUserName: userData?.name ?? 'Guest',
+      ),
+    );
+  }
+
+  void _showParticipants() {
+    final participants = [
+      ref.read(currentUserIdProvider) ?? '',
+      ..._remoteUids.map((uid) => 'User $uid'),
+    ];
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: AppColors.meetingCard,
+      shape: const RoundedRectangleBorder(
