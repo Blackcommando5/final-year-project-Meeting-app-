@@ -447,3 +447,31 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
         decoration: BoxDecoration(
           border: Border.all(color: Colors.white24, width: 1.5),
           borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.3),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: _buildLocalView(fullScreen: false),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLocalView({required bool fullScreen}) {
+    if (_isCameraOff) {
+      return Container(
+        color: AppColors.meetingCard,
+        child: const Center(
+          child: Icon(Icons.videocam_off, color: Colors.white54, size: 36),
+        ),
+      );
+    }
+    return AgoraVideoView(
+      controller: VideoViewController(
+        rtcEngine: _engine!,
