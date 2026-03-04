@@ -475,3 +475,31 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
     return AgoraVideoView(
       controller: VideoViewController(
         rtcEngine: _engine!,
+        canvas: const VideoCanvas(uid: 0),
+      ),
+    );
+  }
+
+  Widget _buildRemoteView(int uid) {
+    return AgoraVideoView(
+      controller: VideoViewController.remote(
+        rtcEngine: _engine!,
+        canvas: VideoCanvas(uid: uid),
+        connection: RtcConnection(channelId: widget.meetingId),
+      ),
+    );
+  }
+}
+
+// ─── Sub-widgets ─────────────────────────────────────────────────────────────
+
+class _TopBar extends StatelessWidget {
+  final String meetingId;
+  final String duration;
+  final int participantCount;
+  final bool isCaptionsOn;
+  final VoidCallback onCopy;
+
+  const _TopBar({
+    required this.meetingId,
+    required this.duration,
