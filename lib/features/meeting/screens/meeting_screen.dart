@@ -335,3 +335,31 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
               Positioned(
                 left: 0,
                 right: 0,
+                bottom: 100,
+                child: LiveInsightsPanel(
+                  meetingId: widget.meetingId,
+                  onClose: _toggleInsights,
+                ),
+              ),
+
+            // ── Controls ──────────────────────────────────────────────────
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: AnimatedOpacity(
+                opacity: _showControls ? 1.0 : 0.0,
+                duration: const Duration(milliseconds: 300),
+                child: _ControlsBar(
+                  isMicMuted: _isMicMuted,
+                  isCameraOff: _isCameraOff,
+                  isCaptionsOn: _isCaptionsOn,
+                  isInsightsOn: _showInsights,
+                  isEnding: _isEndingCall,
+                  onToggleMic: _toggleMic,
+                  onToggleCamera: _toggleCamera,
+                  onSwitchCamera: _switchCamera,
+                  onToggleCaptions: _toggleCaptions,
+                  onInsights: _toggleInsights,
+                  onChat: _openChat,
+                  onParticipants: _showParticipants,
