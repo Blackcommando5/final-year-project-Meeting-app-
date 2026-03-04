@@ -503,3 +503,31 @@ class _TopBar extends StatelessWidget {
   const _TopBar({
     required this.meetingId,
     required this.duration,
+    required this.participantCount,
+    required this.isCaptionsOn,
+    required this.onCopy,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xCC000000), Colors.transparent],
+        ),
+      ),
+      padding: EdgeInsets.only(
+        top: MediaQuery.of(context).padding.top + 8,
+        left: 16,
+        right: 16,
+        bottom: 24,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: GestureDetector(
+              onTap: onCopy,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
