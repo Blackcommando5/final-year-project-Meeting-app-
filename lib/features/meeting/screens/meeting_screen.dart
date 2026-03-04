@@ -391,3 +391,31 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
     final totalParticipants = 1 + _remoteUids.length;
 
     if (_remoteUids.isEmpty) {
+      return _buildLocalView(fullScreen: true);
+    }
+
+    if (totalParticipants == 2) {
+      // 1v1 — main remote + floating local
+      return Stack(
+        children: [
+          _buildRemoteView(_remoteUids.first),
+          Positioned(
+            right: 16,
+            bottom: 130,
+            child: _buildFloatingLocal(),
+          ),
+        ],
+      );
+    }
+
+    // 3+ participants — grid layout
+    final allUids = [0, ..._remoteUids]; // 0 = local
+    return Padding(
+      padding: const EdgeInsets.only(top: 80, bottom: 110),
+      child: GridView.builder(
+        padding: const EdgeInsets.all(4),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: totalParticipants <= 4 ? 2 : 3,
+          mainAxisSpacing: 4,
+          crossAxisSpacing: 4,
+          childAspectRatio: totalParticipants <= 4 ? 0.75 : 0.65,
