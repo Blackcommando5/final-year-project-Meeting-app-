@@ -307,3 +307,31 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
         onTap: _onTapScreen,
         child: Stack(
           children: [
+            // ── Video area ────────────────────────────────────────────────
+            if (_isInitialized) _buildVideoArea() else _buildLoading(),
+
+            // ── Subtitles ──────────────────────────────────────────────────
+            SubtitleOverlay(
+              isEnabled: _isCaptionsOn,
+              engine: _engine,
+              transcript: _transcript,
+            ),
+
+            // ── Top bar ───────────────────────────────────────────────────
+            AnimatedOpacity(
+              opacity: _showControls ? 1.0 : 0.0,
+              duration: const Duration(milliseconds: 300),
+              child: _TopBar(
+                meetingId: widget.meetingId,
+                duration: _formattedDuration,
+                participantCount: 1 + _remoteUids.length,
+                isCaptionsOn: _isCaptionsOn,
+                onCopy: _copyMeetingCode,
+              ),
+            ),
+
+            // ── Live Insights Panel ──────────────────────────────────────
+            if (_showInsights)
+              Positioned(
+                left: 0,
+                right: 0,
