@@ -194,3 +194,32 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
     if (_transcript.entryCount <= _lastInsightEntryCount) return;
 
     _isGeneratingInsight = true;
+    _lastInsightEntryCount = _transcript.entryCount;
+
+    try {
+      final insight = await _nvidiaAi.generateLiveInsight(
+        meetingId: widget.meetingId,
+        recentTranscript: _transcript.buildFullTranscript(),
+        speakers: _transcript.speakers,
+        elapsedSeconds: _secondsElapsed,
+        previousSummary: _lastSummary,
+      );
+
+      _lastSummary = insight.liveSummary;
+
+      await _firestoreService.saveLiveInsight(
+        widget.meetingId,
+        insight.toMap(),
+      );
+    } catch (_) {}
+
+    _isGeneratingInsight = false;
+  }
+
+  Future<void> _endCall() async {
+    if (_isEndingCall) return;
+    setState(() => _isEndingCall = true);
+
+    // Stop captions if running
+    setState(() => _isCaptionsOn = false);
+
