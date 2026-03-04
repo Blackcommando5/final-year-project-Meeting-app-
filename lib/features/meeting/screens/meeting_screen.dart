@@ -223,3 +223,31 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
     // Stop captions if running
     setState(() => _isCaptionsOn = false);
 
+    try {
+      await _engine?.leaveChannel();
+      await _engine?.release();
+    } catch (_) {}
+
+    final uid = ref.read(currentUserIdProvider);
+    if (uid != null) {
+      await ref.read(meetingServiceProvider).endMeeting(widget.meetingId);
+    }
+
+    if (!mounted) return;
+
+    // Navigate to AI summary if there's transcript content
+    if (_transcript.hasContent) {
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (_) => MeetingSummaryScreen(
+            meetingId: widget.meetingId,
+            transcript: _transcript,
+            durationSeconds: _secondsElapsed,
+          ),
+        ),
+      );
+    } else {
+      context.go('/home');
+    }
+  }
+
