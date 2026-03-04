@@ -419,3 +419,31 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
           mainAxisSpacing: 4,
           crossAxisSpacing: 4,
           childAspectRatio: totalParticipants <= 4 ? 0.75 : 0.65,
+        ),
+        itemCount: allUids.length,
+        itemBuilder: (_, i) {
+          if (allUids[i] == 0) {
+            return ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: _buildLocalView(fullScreen: false),
+            );
+          }
+          return ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: _buildRemoteView(allUids[i]),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildFloatingLocal() {
+    return GestureDetector(
+      onTap: _onTapScreen,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 300),
+        width: 110,
+        height: 150,
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.white24, width: 1.5),
+          borderRadius: BorderRadius.circular(12),
