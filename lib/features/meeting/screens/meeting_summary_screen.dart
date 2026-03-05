@@ -78,3 +78,30 @@ class _MeetingSummaryScreenState extends State<MeetingSummaryScreen> {
 
   void _copyFullSummary() {
     if (_summary == null) return;
+    final buffer = StringBuffer();
+    buffer.writeln('Meeting Summary — ${widget.meetingId}');
+    buffer.writeln('=' * 40);
+    buffer.writeln();
+    buffer.writeln(_summary!.overallSummary);
+    buffer.writeln();
+    buffer.writeln('Key Points:');
+    for (final point in _summary!.keyPoints) {
+      buffer.writeln('  • $point');
+    }
+    if (_summary!.actionItems.isNotEmpty) {
+      buffer.writeln();
+      buffer.writeln('Action Items:');
+      for (final item in _summary!.actionItems) {
+        buffer.writeln('  ☐ $item');
+      }
+    }
+    if (_summary!.speakerSummaries.isNotEmpty) {
+      buffer.writeln();
+      buffer.writeln('Speaker Summaries:');
+      _summary!.speakerSummaries.forEach((speaker, text) {
+        buffer.writeln('  $speaker: $text');
+      });
+    }
+    Clipboard.setData(ClipboardData(text: buffer.toString()));
+    showSnackBar(context, 'Summary copied to clipboard!');
+  }
