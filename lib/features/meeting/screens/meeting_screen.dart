@@ -812,3 +812,31 @@ class _ParticipantsSheet extends StatelessWidget {
             decoration: BoxDecoration(
               color: Colors.white24,
               borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Participants (${participants.length})',
+            style: const TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 16),
+          ...participants.map((p) => ListTile(
+                leading: const CircleAvatar(
+                  backgroundColor: AppColors.primary,
+                  child:
+                      Icon(Icons.person, color: Colors.white, size: 18),
+                ),
+                title: Text(p,
+                    style: const TextStyle(
+                        color: Colors.white, fontSize: 13)),
+                contentPadding: EdgeInsets.zero,
+                dense: true,
+              )),
+        ],
+      ),
+    );
+  }
+}
