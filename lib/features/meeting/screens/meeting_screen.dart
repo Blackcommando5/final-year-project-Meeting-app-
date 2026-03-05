@@ -587,3 +587,31 @@ class _TopBar extends StatelessWidget {
           // Duration
           Container(
             padding:
+                const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: Colors.black38,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              duration,
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 13,
+                  fontFamily: 'monospace'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ControlsBar extends StatelessWidget {
+  final bool isMicMuted;
+  final bool isCameraOff;
+  final bool isCaptionsOn;
+  final bool isInsightsOn;
+  final bool isEnding;
+  final VoidCallback onToggleMic;
+  final VoidCallback onToggleCamera;
+  final VoidCallback onSwitchCamera;
