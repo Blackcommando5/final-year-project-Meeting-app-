@@ -728,3 +728,31 @@ class _ControlButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 6),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: isActive
+                    ? Colors.white.withValues(alpha: 0.9)
+                    : AppColors.meetingControl,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon,
+                  color: isActive ? AppColors.error : Colors.white, size: 20),
+            ),
+            const SizedBox(height: 4),
+            Text(label,
+                style: const TextStyle(color: Colors.white70, fontSize: 10)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _EndCallButton extends StatelessWidget {
+  final VoidCallback onTap;
+  final bool isLoading;
+
+  const _EndCallButton({required this.onTap, this.isLoading = false});
