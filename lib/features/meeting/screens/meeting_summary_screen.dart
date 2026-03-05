@@ -25,3 +25,30 @@ class MeetingSummaryScreen extends StatefulWidget {
 }
 
 class _MeetingSummaryScreenState extends State<MeetingSummaryScreen> {
+  final NvidiaAiService _nvidiaAi = NvidiaAiService();
+  MeetingSummary? _summary;
+  bool _isLoading = true;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _generateSummary();
+  }
+
+  Future<void> _generateSummary() async {
+    if (!widget.transcript.hasContent) {
+      setState(() {
+        _isLoading = false;
+        _error = 'No transcript was recorded. Enable captions (CC) during the meeting to get a summary.';
+      });
+      return;
+    }
+
+    try {
+      final summary = await _nvidiaAi.generateSummary(
+        meetingId: widget.meetingId,
+        transcript: widget.transcript.buildFullTranscript(),
+        speakers: widget.transcript.speakers,
+        durationSeconds: widget.durationSeconds,
+      );
