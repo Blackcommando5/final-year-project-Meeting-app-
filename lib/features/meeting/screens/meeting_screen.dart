@@ -784,3 +784,31 @@ class _EndCallButton extends StatelessWidget {
             const SizedBox(height: 4),
             const Text('End',
                 style: TextStyle(color: Colors.white70, fontSize: 10)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ParticipantsSheet extends StatelessWidget {
+  final List<String> participants;
+  const _ParticipantsSheet({required this.participants});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).padding.bottom + 16,
+          top: 16,
+          left: 16,
+          right: 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 40,
+            height: 4,
+            decoration: BoxDecoration(
+              color: Colors.white24,
+              borderRadius: BorderRadius.circular(2),
