@@ -756,3 +756,31 @@ class _EndCallButton extends StatelessWidget {
   final bool isLoading;
 
   const _EndCallButton({required this.onTap, this.isLoading = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: isLoading ? null : onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: const BoxDecoration(
+                color: AppColors.endCall,
+                shape: BoxShape.circle,
+              ),
+              child: isLoading
+                  ? const Padding(
+                      padding: EdgeInsets.all(12),
+                      child: CircularProgressIndicator(
+                          strokeWidth: 2, color: Colors.white),
+                    )
+                  : const Icon(Icons.call_end, color: Colors.white, size: 20),
+            ),
+            const SizedBox(height: 4),
+            const Text('End',
+                style: TextStyle(color: Colors.white70, fontSize: 10)),
