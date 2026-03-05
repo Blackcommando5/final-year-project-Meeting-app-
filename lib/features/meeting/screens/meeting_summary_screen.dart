@@ -105,3 +105,30 @@ class _MeetingSummaryScreenState extends State<MeetingSummaryScreen> {
     Clipboard.setData(ClipboardData(text: buffer.toString()));
     showSnackBar(context, 'Summary copied to clipboard!');
   }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        title: const Text('Meeting Summary',
+            style: TextStyle(fontWeight: FontWeight.bold)),
+        leading: IconButton(
+          icon: const Icon(Icons.close),
+          onPressed: () => context.go('/home'),
+        ),
+        actions: [
+          if (_summary != null)
+            IconButton(
+              icon: const Icon(Icons.copy),
+              tooltip: 'Copy summary',
+              onPressed: _copyFullSummary,
+            ),
+        ],
+      ),
+      body: _isLoading
+          ? _buildLoading()
+          : _error != null
+              ? _buildError()
+              : _buildSummary(),
+    );
