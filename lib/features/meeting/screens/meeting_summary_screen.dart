@@ -52,3 +52,29 @@ class _MeetingSummaryScreenState extends State<MeetingSummaryScreen> {
         speakers: widget.transcript.speakers,
         durationSeconds: widget.durationSeconds,
       );
+
+      // Save to Firestore
+      await _saveSummary(summary);
+
+      if (mounted) setState(() { _summary = summary; _isLoading = false; });
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+          _error = 'Failed to generate summary: $e';
+        });
+      }
+    }
+  }
+
+  Future<void> _saveSummary(MeetingSummary summary) async {
+    try {
+      await FirebaseFirestore.instance
+          .collection('meetings')
+          .doc(widget.meetingId)
+          .update({'summary': summary.toMap()});
+    } catch (_) {}
+  }
+
+  void _copyFullSummary() {
+    if (_summary == null) return;
