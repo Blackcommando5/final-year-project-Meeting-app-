@@ -672,3 +672,31 @@ class _ControlsBar extends StatelessWidget {
               onTap: onToggleCamera,
             ),
             _ControlButton(
+              icon: Icons.flip_camera_android,
+              label: 'Flip',
+              onTap: onSwitchCamera,
+            ),
+            _ControlButton(
+              icon: isCaptionsOn ? Icons.closed_caption : Icons.closed_caption_off,
+              label: isCaptionsOn ? 'CC On' : 'CC Off',
+              isActive: isCaptionsOn,
+              onTap: onToggleCaptions,
+            ),
+            _ControlButton(
+              icon: Icons.auto_awesome,
+              label: isInsightsOn ? 'AI On' : 'AI',
+              isActive: isInsightsOn,
+              onTap: onInsights,
+            ),
+            _ControlButton(
+              icon: Icons.chat_bubble_outline,
+              label: 'Chat',
+              onTap: onChat,
+            ),
+            _ControlButton(
+              icon: Icons.people_outline,
+              label: 'People',
+              onTap: onParticipants,
+            ),
+            _EndCallButton(isLoading: isEnding, onTap: onEndCall),
+            const SizedBox(width: 4),
