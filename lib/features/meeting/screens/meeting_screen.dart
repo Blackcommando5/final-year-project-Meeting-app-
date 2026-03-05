@@ -615,3 +615,32 @@ class _ControlsBar extends StatelessWidget {
   final VoidCallback onToggleMic;
   final VoidCallback onToggleCamera;
   final VoidCallback onSwitchCamera;
+  final VoidCallback onToggleCaptions;
+  final VoidCallback onInsights;
+  final VoidCallback onChat;
+  final VoidCallback onParticipants;
+  final VoidCallback onEndCall;
+
+  const _ControlsBar({
+    required this.isMicMuted,
+    required this.isCameraOff,
+    required this.isCaptionsOn,
+    required this.isInsightsOn,
+    required this.isEnding,
+    required this.onToggleMic,
+    required this.onToggleCamera,
+    required this.onSwitchCamera,
+    required this.onToggleCaptions,
+    required this.onInsights,
+    required this.onChat,
+    required this.onParticipants,
+    required this.onEndCall,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.bottomCenter,
+          end: Alignment.topCenter,
