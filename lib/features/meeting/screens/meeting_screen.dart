@@ -644,3 +644,31 @@ class _ControlsBar extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.bottomCenter,
           end: Alignment.topCenter,
+          colors: [Color(0xCC000000), Colors.transparent],
+        ),
+      ),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).padding.bottom + 16,
+        left: 8,
+        right: 8,
+        top: 32,
+      ),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const SizedBox(width: 4),
+            _ControlButton(
+              icon: isMicMuted ? Icons.mic_off : Icons.mic,
+              label: isMicMuted ? 'Unmute' : 'Mute',
+              isActive: isMicMuted,
+              onTap: onToggleMic,
+            ),
+            _ControlButton(
+              icon: isCameraOff ? Icons.videocam_off : Icons.videocam,
+              label: isCameraOff ? 'Video' : 'Video',
+              isActive: isCameraOff,
+              onTap: onToggleCamera,
+            ),
+            _ControlButton(
