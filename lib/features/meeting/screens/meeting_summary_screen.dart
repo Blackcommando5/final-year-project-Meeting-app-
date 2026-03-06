@@ -293,3 +293,30 @@ class _MeetingSummaryScreenState extends State<MeetingSummaryScreen> {
                                 child: Text(item,
                                     style: const TextStyle(
                                         fontSize: 13.5, height: 1.4)),
+                              ),
+                            ],
+                          ),
+                        ))
+                    .toList(),
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
+
+          // Speaker summaries
+          if (s.speakerSummaries.isNotEmpty) ...[
+            const Padding(
+              padding: EdgeInsets.only(bottom: 12, top: 8),
+              child: Text('Speaker Contributions',
+                  style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.onSurface)),
+            ),
+            ...s.speakerSummaries.entries.map((entry) => Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(10),
