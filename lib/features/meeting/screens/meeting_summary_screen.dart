@@ -212,3 +212,30 @@ class _MeetingSummaryScreenState extends State<MeetingSummaryScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(widget.meetingId,
+                          style: const TextStyle(
+                              fontFamily: 'monospace',
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14)),
+                      const SizedBox(height: 2),
+                      Text(
+                        '$durationMin min · ${s.speakerSummaries.length} speakers · NVIDIA AI Summary',
+                        style: const TextStyle(
+                            color: AppColors.textSecondary, fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+
+          // Overall summary
+          _SectionCard(
+            icon: Icons.summarize,
+            title: 'Overall Summary',
+            color: AppColors.primary,
+            child: Text(s.overallSummary,
+                style: const TextStyle(
+                    fontSize: 14, height: 1.6, color: AppColors.onSurface)),
+          ),
