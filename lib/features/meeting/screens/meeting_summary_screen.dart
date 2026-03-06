@@ -239,3 +239,30 @@ class _MeetingSummaryScreenState extends State<MeetingSummaryScreen> {
                 style: const TextStyle(
                     fontSize: 14, height: 1.6, color: AppColors.onSurface)),
           ),
+          const SizedBox(height: 16),
+
+          // Key points
+          if (s.keyPoints.isNotEmpty) ...[
+            _SectionCard(
+              icon: Icons.lightbulb_outline,
+              title: 'Key Points',
+              color: const Color(0xFFFBBC04),
+              child: Column(
+                children: s.keyPoints
+                    .map((p) => Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text('•  ',
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14)),
+                              Expanded(
+                                child: Text(p,
+                                    style: const TextStyle(
+                                        fontSize: 13.5, height: 1.4)),
+                              ),
+                            ],
+                          ),
+                        ))
