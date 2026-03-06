@@ -104,3 +104,30 @@ class LiveInsightsPanel extends StatelessWidget {
       ),
       child: Row(
         children: [
+          Container(
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.2),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: const Icon(Icons.auto_awesome,
+                color: AppColors.primaryLight, size: 18),
+          ),
+          const SizedBox(width: 10),
+          const Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Live AI Insights',
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600)),
+                Text('Powered by NVIDIA AI',
+                    style: TextStyle(color: Colors.white38, fontSize: 10)),
+              ],
+            ),
+          ),
+          // Live indicator
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
