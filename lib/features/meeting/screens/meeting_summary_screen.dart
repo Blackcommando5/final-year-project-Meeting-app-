@@ -132,3 +132,30 @@ class _MeetingSummaryScreenState extends State<MeetingSummaryScreen> {
               ? _buildError()
               : _buildSummary(),
     );
+  }
+
+  Widget _buildLoading() {
+    return const Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CircularProgressIndicator(color: AppColors.primary),
+          SizedBox(height: 20),
+          Text('NVIDIA AI is analyzing your meeting...',
+              style: TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w500)),
+          SizedBox(height: 8),
+          Text('Generating summary, tasks & action items',
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildError() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
