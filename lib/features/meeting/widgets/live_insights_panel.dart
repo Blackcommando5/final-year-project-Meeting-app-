@@ -25,3 +25,29 @@ class LiveInsightsPanel extends StatelessWidget {
       decoration: const BoxDecoration(
         color: Color(0xF0202124),
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _buildHeader(context),
+          Flexible(
+            child: StreamBuilder<DocumentSnapshot>(
+              stream: FirebaseFirestore.instance
+                  .collection('meetings')
+                  .doc(meetingId)
+                  .collection('insights')
+                  .doc('latest')
+                  .snapshots(),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Padding(
+                    padding: EdgeInsets.all(40),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        CircularProgressIndicator(
+                            color: AppColors.primary, strokeWidth: 2),
+                        SizedBox(height: 16),
+                        Text(
+                          'Waiting for AI analysis...',
+                          style: TextStyle(color: Colors.white54, fontSize: 13),
