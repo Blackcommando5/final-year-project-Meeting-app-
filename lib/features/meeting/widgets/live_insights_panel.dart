@@ -78,3 +78,29 @@ class LiveInsightsPanel extends StatelessWidget {
                         SizedBox(height: 4),
                         Text(
                           'Enable captions (CC) and start speaking',
+                          style: TextStyle(color: Colors.white38, fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
+                final data = snapshot.data!.data() as Map<String, dynamic>;
+                final insight = LiveInsight.fromMap(data);
+                return _buildInsightContent(insight);
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeader(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 12, 8, 8),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: Colors.white12)),
+      ),
+      child: Row(
+        children: [
