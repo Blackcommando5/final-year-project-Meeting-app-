@@ -266,3 +266,30 @@ class _MeetingSummaryScreenState extends State<MeetingSummaryScreen> {
                             ],
                           ),
                         ))
+                    .toList(),
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
+
+          // Action items
+          if (s.actionItems.isNotEmpty) ...[
+            _SectionCard(
+              icon: Icons.check_circle_outline,
+              title: 'Action Items',
+              color: AppColors.secondary,
+              child: Column(
+                children: s.actionItems
+                    .map((item) => Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Icon(Icons.radio_button_unchecked,
+                                  size: 18,
+                                  color: AppColors.secondary),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(item,
+                                    style: const TextStyle(
+                                        fontSize: 13.5, height: 1.4)),
