@@ -51,3 +51,30 @@ class LiveInsightsPanel extends StatelessWidget {
                         Text(
                           'Waiting for AI analysis...',
                           style: TextStyle(color: Colors.white54, fontSize: 13),
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          'Insights will appear after ~60s of conversation',
+                          style: TextStyle(color: Colors.white38, fontSize: 11),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
+                if (!snapshot.hasData || !snapshot.data!.exists) {
+                  return const Padding(
+                    padding: EdgeInsets.all(40),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.auto_awesome,
+                            color: Colors.white24, size: 40),
+                        SizedBox(height: 12),
+                        Text(
+                          'AI insights will appear here',
+                          style: TextStyle(color: Colors.white54, fontSize: 14),
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          'Enable captions (CC) and start speaking',
