@@ -347,3 +347,29 @@ class _MeetingSummaryScreenState extends State<MeetingSummaryScreen> {
                                   style: const TextStyle(
                                       fontWeight: FontWeight.w600,
                                       fontSize: 14)),
+                              const SizedBox(height: 4),
+                              Text(entry.value,
+                                  style: const TextStyle(
+                                      fontSize: 13,
+                                      height: 1.4,
+                                      color: AppColors.textSecondary)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )),
+          ],
+
+          const SizedBox(height: 24),
+
+          // Go home button
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: () => context.go('/home'),
+              icon: const Icon(Icons.home),
+              label: const Text('Back to Home'),
+              style: FilledButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 14),
