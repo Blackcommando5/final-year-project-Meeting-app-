@@ -184,3 +184,29 @@ class LiveInsightsPanel extends StatelessWidget {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Row(
+                  children: [
+                    Icon(Icons.summarize,
+                        size: 14, color: AppColors.primaryLight),
+                    SizedBox(width: 6),
+                    Text('Summary',
+                        style: TextStyle(
+                            color: AppColors.primaryLight,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600)),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  insight.liveSummary,
+                  style: const TextStyle(
+                      color: Colors.white, fontSize: 13, height: 1.5),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+
+          // Topics
+          if (insight.topics.isNotEmpty) ...[
