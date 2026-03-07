@@ -131,3 +131,29 @@ class LiveInsightsPanel extends StatelessWidget {
           // Live indicator
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            decoration: BoxDecoration(
+              color: AppColors.secondary.withValues(alpha: 0.2),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.circle, color: AppColors.secondary, size: 6),
+                SizedBox(width: 4),
+                Text('LIVE',
+                    style: TextStyle(
+                        color: AppColors.secondary,
+                        fontSize: 9,
+                        fontWeight: FontWeight.w700)),
+              ],
+            ),
+          ),
+          IconButton(
+            onPressed: onClose,
+            icon: const Icon(Icons.close, color: Colors.white54, size: 20),
+          ),
+        ],
+      ),
+    );
+  }
+
