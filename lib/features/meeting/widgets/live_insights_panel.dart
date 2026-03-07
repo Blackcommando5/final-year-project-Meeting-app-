@@ -157,3 +157,30 @@ class LiveInsightsPanel extends StatelessWidget {
     );
   }
 
+  Widget _buildInsightContent(LiveInsight insight) {
+    final elapsedMin = (insight.elapsedSeconds / 60).ceil();
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Timestamp
+          Text(
+            'Updated at ${_formatTime(insight.generatedAt)} · $elapsedMin min in',
+            style: const TextStyle(color: Colors.white30, fontSize: 10),
+          ),
+          const SizedBox(height: 10),
+
+          // Live summary
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                  color: AppColors.primary.withValues(alpha: 0.2)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
