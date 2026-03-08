@@ -263,3 +263,30 @@ class LiveInsightsPanel extends StatelessWidget {
                         padding: const EdgeInsets.only(bottom: 8),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(
+                              Icons.radio_button_unchecked,
+                              size: 14,
+                              color: _priorityColor(task.priority),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(task.task,
+                                      style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 12,
+                                          height: 1.3)),
+                                  const SizedBox(height: 2),
+                                  Row(
+                                    children: [
+                                      if (task.assignee != 'Unassigned') ...[
+                                        Icon(Icons.person,
+                                            size: 10,
+                                            color: Colors.white38),
+                                        const SizedBox(width: 3),
+                                        Text(task.assignee,
+                                            style: const TextStyle(
+                                                color: Colors.white38,
