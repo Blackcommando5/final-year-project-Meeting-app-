@@ -290,3 +290,29 @@ class LiveInsightsPanel extends StatelessWidget {
                                         Text(task.assignee,
                                             style: const TextStyle(
                                                 color: Colors.white38,
+                                                fontSize: 10)),
+                                        const SizedBox(width: 8),
+                                      ],
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 5, vertical: 1),
+                                        decoration: BoxDecoration(
+                                          color: _priorityColor(task.priority)
+                                              .withValues(alpha: 0.2),
+                                          borderRadius:
+                                              BorderRadius.circular(3),
+                                        ),
+                                        child: Text(
+                                          task.priority.toUpperCase(),
+                                          style: TextStyle(
+                                            color:
+                                                _priorityColor(task.priority),
+                                            fontSize: 8,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
