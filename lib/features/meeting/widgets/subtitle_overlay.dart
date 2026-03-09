@@ -107,3 +107,30 @@ class _SubtitleOverlayState extends State<SubtitleOverlay> {
         _isRegistered = true;
       }
 
+      if (mounted) setState(() => _statusText = 'Listening...');
+    } catch (e) {
+      if (mounted) setState(() => _statusText = 'Failed to connect');
+    }
+  }
+
+  Future<void> _stopCaptions() async {
+    _clearTimer?.cancel();
+    await _resultSub?.cancel();
+    _resultSub = null;
+
+    if (_isRegistered && widget.engine != null) {
+      try {
+        widget.engine!.getMediaEngine()
+            .unregisterAudioFrameObserver(AudioFrameObserver());
+        _isRegistered = false;
+      } catch (_) {}
+    }
+
+    await _deepgram.disconnect();
+
+    if (mounted) {
+      setState(() {
+        _currentText = '';
+        _currentSpeaker = '';
+        _statusText = '';
+      });
