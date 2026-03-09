@@ -50,3 +50,29 @@ class _ChatPanelState extends ConsumerState<ChatPanel> {
     );
 
     await ref
+        .read(firestoreServiceProvider)
+        .sendMessage(widget.meetingId, message);
+
+    // Scroll to bottom after send
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollCtrl.hasClients) {
+        _scrollCtrl.animateTo(
+          _scrollCtrl.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final messagesAsync =
+        ref.watch(meetingChatProvider(widget.meetingId));
+
+    return Container(
+      height: MediaQuery.of(context).size.height * 0.75,
+      decoration: const BoxDecoration(
+        color: AppColors.meetingCard,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
