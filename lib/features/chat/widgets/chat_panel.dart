@@ -128,3 +128,30 @@ class _ChatPanelState extends ConsumerState<ChatPanel> {
                   padding: const EdgeInsets.symmetric(
                       horizontal: 16, vertical: 12),
                   itemCount: messages.length,
+                  itemBuilder: (_, i) => _ChatBubble(
+                    message: messages[i],
+                    isMe: messages[i].senderId == widget.currentUserId,
+                  ),
+                );
+              },
+              loading: () => const Center(
+                child: CircularProgressIndicator(color: Colors.white),
+              ),
+              error: (_, __) => const Center(
+                child: Text('Failed to load messages.',
+                    style: TextStyle(color: Colors.white54)),
+              ),
+            ),
+          ),
+
+          const Divider(color: Colors.white12, height: 1),
+
+          // Input bar
+          Padding(
+            padding: EdgeInsets.only(
+              left: 12,
+              right: 12,
+              top: 8,
+              bottom: MediaQuery.of(context).viewInsets.bottom +
+                  MediaQuery.of(context).padding.bottom +
+                  8,
