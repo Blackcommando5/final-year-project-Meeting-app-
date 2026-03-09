@@ -25,3 +25,30 @@ class _SubtitleOverlayState extends State<SubtitleOverlay> {
   final DeepgramService _deepgram = DeepgramService();
   String _currentText = '';
   String _currentSpeaker = '';
+  String _statusText = '';
+  Timer? _clearTimer;
+  StreamSubscription<DeepgramResult>? _resultSub;
+  bool _isRegistered = false;
+
+  @override
+  void didUpdateWidget(SubtitleOverlay oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isEnabled && !oldWidget.isEnabled) {
+      _startCaptions();
+    } else if (!widget.isEnabled && oldWidget.isEnabled) {
+      _stopCaptions();
+    }
+  }
+
+  Future<void> _startCaptions() async {
+    if (widget.engine == null) return;
+
+    setState(() => _statusText = 'Connecting...');
+
+    try {
+      await _deepgram.connect(
+        sampleRate: 16000,
+        channels: 1,
+        encoding: 'linear16',
+        diarize: true,
+      );
