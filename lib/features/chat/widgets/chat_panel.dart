@@ -76,3 +76,29 @@ class _ChatPanelState extends ConsumerState<ChatPanel> {
         color: AppColors.meetingCard,
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
+      child: Column(
+        children: [
+          // Handle
+          Padding(
+            padding: const EdgeInsets.only(top: 12, bottom: 8),
+            child: Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Colors.white24,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+          ),
+          // Title
+          const Padding(
+            padding: EdgeInsets.only(bottom: 12),
+            child: Text(
+              'Meeting chat',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
