@@ -24,3 +24,29 @@ class ChatPanel extends ConsumerStatefulWidget {
 }
 
 class _ChatPanelState extends ConsumerState<ChatPanel> {
+  final _msgCtrl = TextEditingController();
+  final _scrollCtrl = ScrollController();
+  final _uuid = const Uuid();
+
+  @override
+  void dispose() {
+    _msgCtrl.dispose();
+    _scrollCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _sendMessage() async {
+    final text = _msgCtrl.text.trim();
+    if (text.isEmpty) return;
+
+    _msgCtrl.clear();
+
+    final message = MessageModel(
+      messageId: _uuid.v4(),
+      senderId: widget.currentUserId,
+      senderName: widget.currentUserName,
+      message: text,
+      timestamp: DateTime.now(),
+    );
+
+    await ref
