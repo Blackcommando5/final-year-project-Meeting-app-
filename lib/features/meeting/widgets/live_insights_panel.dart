@@ -369,3 +369,30 @@ class LiveInsightsPanel extends StatelessWidget {
                             ),
                           ],
                         ),
+                      )),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Color _priorityColor(String priority) {
+    switch (priority.toLowerCase()) {
+      case 'high':
+        return AppColors.error;
+      case 'medium':
+        return const Color(0xFFFBBC04);
+      case 'low':
+        return AppColors.secondary;
+      default:
+        return Colors.white54;
+    }
+  }
+
+  String _formatTime(DateTime dt) {
+    return '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}';
+  }
+}
