@@ -189,3 +189,30 @@ class _SubtitleOverlayState extends State<SubtitleOverlay> {
                     const SizedBox(
                       width: 14,
                       height: 14,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 1.5,
+                        color: Colors.white54,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                  ],
+                  Flexible(
+                    child: Text(
+                      displayText,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: hasText ? Colors.white : Colors.white54,
+                        fontSize: hasText ? 16 : 13,
+                        height: 1.4,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
