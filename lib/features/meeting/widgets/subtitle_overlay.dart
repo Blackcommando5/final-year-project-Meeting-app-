@@ -134,3 +134,31 @@ class _SubtitleOverlayState extends State<SubtitleOverlay> {
         _currentSpeaker = '';
         _statusText = '';
       });
+    }
+  }
+
+  @override
+  void dispose() {
+    _clearTimer?.cancel();
+    _resultSub?.cancel();
+    _deepgram.disconnect();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.isEnabled) return const SizedBox.shrink();
+
+    final hasText = _currentText.isNotEmpty;
+    final displayText = hasText ? _currentText : _statusText;
+    if (displayText.isEmpty) return const SizedBox.shrink();
+
+    return Positioned(
+      left: 16,
+      right: 16,
+      bottom: 140,
+      child: Center(
+        child: Container(
+          constraints: BoxConstraints(
+            maxWidth: MediaQuery.of(context).size.width * 0.9,
+          ),
