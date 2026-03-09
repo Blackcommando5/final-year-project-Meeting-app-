@@ -80,3 +80,30 @@ class _SubtitleOverlayState extends State<SubtitleOverlay> {
               }
             });
           }
+        },
+        onError: (e) {
+          if (mounted) setState(() => _statusText = 'Connection error');
+        },
+      );
+
+      // Register Agora audio frame observer
+      if (!_isRegistered) {
+        await widget.engine!.setRecordingAudioFrameParameters(
+          sampleRate: 16000,
+          channel: 1,
+          mode: RawAudioFrameOpModeType.rawAudioFrameOpModeReadOnly,
+          samplesPerCall: 1024,
+        );
+
+        widget.engine!.getMediaEngine().registerAudioFrameObserver(
+          AudioFrameObserver(
+            onRecordAudioFrame: (channelId, audioFrame) {
+              if (widget.isEnabled && audioFrame.buffer != null) {
+                _deepgram.sendAudio(audioFrame.buffer!);
+              }
+            },
+          ),
+        );
+        _isRegistered = true;
+      }
+
