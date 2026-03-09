@@ -52,3 +52,31 @@ class _SubtitleOverlayState extends State<SubtitleOverlay> {
         encoding: 'linear16',
         diarize: true,
       );
+
+      _resultSub = _deepgram.resultStream.listen(
+        (result) {
+          if (!mounted) return;
+
+          final speaker = widget.transcript.getSpeakerName(result.speakerIndex);
+
+          setState(() {
+            _currentText = result.transcript;
+            _currentSpeaker = speaker;
+            _statusText = '';
+          });
+
+          // Save final results to transcript collector
+          if (result.isFinal) {
+            widget.transcript.addEntry(speaker, result.transcript);
+
+            _clearTimer?.cancel();
+            _clearTimer = Timer(const Duration(seconds: 4), () {
+              if (mounted) {
+                setState(() {
+                  _currentText = '';
+                  _currentSpeaker = '';
+                  if (widget.isEnabled) _statusText = 'Listening...';
+                });
+              }
+            });
+          }
