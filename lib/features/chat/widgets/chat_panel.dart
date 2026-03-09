@@ -181,3 +181,29 @@ class _ChatPanelState extends ConsumerState<ChatPanel> {
                 const SizedBox(width: 8),
                 Material(
                   color: AppColors.primary,
+                  shape: const CircleBorder(),
+                  child: InkWell(
+                    onTap: _sendMessage,
+                    customBorder: const CircleBorder(),
+                    child: const Padding(
+                      padding: EdgeInsets.all(10),
+                      child: Icon(Icons.send, color: Colors.white, size: 20),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ChatBubble extends StatelessWidget {
+  final MessageModel message;
+  final bool isMe;
+
+  const _ChatBubble({required this.message, required this.isMe});
+
+  @override
