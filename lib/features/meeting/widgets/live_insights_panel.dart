@@ -343,3 +343,29 @@ class LiveInsightsPanel extends StatelessWidget {
                   const Row(
                     children: [
                       Icon(Icons.gavel,
+                          size: 14, color: Color(0xFFFBBC04)),
+                      SizedBox(width: 6),
+                      Text('Decisions',
+                          style: TextStyle(
+                              color: Color(0xFFFBBC04),
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600)),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  ...insight.decisions.map((d) => Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('  ',
+                                style: TextStyle(fontSize: 12)),
+                            Expanded(
+                              child: Text(d,
+                                  style: const TextStyle(
+                                      color: Colors.white70,
+                                      fontSize: 12,
+                                      height: 1.3)),
+                            ),
+                          ],
+                        ),
