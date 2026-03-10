@@ -83,3 +83,31 @@ class HistoryScreen extends ConsumerWidget {
               style: TextStyle(color: AppColors.textSecondary)),
         ),
       ),
+    );
+  }
+}
+
+class _DateSection extends StatelessWidget {
+  final String date;
+  final List<MeetingModel> meetings;
+
+  const _DateSection({required this.date, required this.meetings});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding:
+              const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+          child: Text(
+            date.toUpperCase(),
+            style: const TextStyle(
+              color: AppColors.textTertiary,
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0.8,
+            ),
+          ),
+        ),
