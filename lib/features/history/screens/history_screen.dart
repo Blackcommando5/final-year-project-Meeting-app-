@@ -111,3 +111,32 @@ class _DateSection extends StatelessWidget {
             ),
           ),
         ),
+        ...meetings.map((m) => _HistoryTile(meeting: m)),
+        const SizedBox(height: 8),
+      ],
+    );
+  }
+}
+
+class _HistoryTile extends ConsumerWidget {
+  final MeetingModel meeting;
+  const _HistoryTile({required this.meeting});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final startTime = DateFormat('h:mm a').format(meeting.createdAt);
+    final endTime = meeting.endedAt != null
+        ? DateFormat('h:mm a').format(meeting.endedAt!)
+        : null;
+    final hasSummary = meeting.summary != null;
+
+    Duration? duration;
+    if (meeting.endedAt != null) {
+      duration = meeting.endedAt!.difference(meeting.createdAt);
+    }
+
+    String durationStr = '';
+    if (duration != null) {
+      final h = duration.inHours;
+      final m = duration.inMinutes % 60;
+      if (h > 0) {
