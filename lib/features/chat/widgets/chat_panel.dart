@@ -259,3 +259,29 @@ class _ChatBubble extends StatelessWidget {
                       bottomLeft:
                           Radius.circular(isMe ? 16 : 4),
                       bottomRight:
+                          Radius.circular(isMe ? 4 : 16),
+                    ),
+                  ),
+                  child: Text(
+                    message.message,
+                    style: const TextStyle(
+                        color: Colors.white, fontSize: 14),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 2, left: 4, right: 4),
+                  child: Text(
+                    timeStr,
+                    style: const TextStyle(
+                        color: Colors.white38, fontSize: 10),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (isMe) const SizedBox(width: 8),
+        ],
+      ),
+    );
+  }
+}
