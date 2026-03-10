@@ -55,3 +55,31 @@ class HistoryScreen extends ConsumerWidget {
                     'Start or join a meeting to see it here',
                     style: TextStyle(
                         color: AppColors.textSecondary, fontSize: 14),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          final grouped = <String, List<MeetingModel>>{};
+          for (final m in meetings) {
+            final key = DateFormat('MMMM d, y').format(m.createdAt);
+            grouped.putIfAbsent(key, () => []).add(m);
+          }
+
+          return ListView(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            children: grouped.entries
+                .map((entry) => _DateSection(
+                      date: entry.key,
+                      meetings: entry.value,
+                    ))
+                .toList(),
+          );
+        },
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (_, __) => const Center(
+          child: Text('Failed to load history.',
+              style: TextStyle(color: AppColors.textSecondary)),
+        ),
+      ),
