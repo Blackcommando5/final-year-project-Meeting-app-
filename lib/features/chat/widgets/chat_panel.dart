@@ -233,3 +233,29 @@ class _ChatBubble extends StatelessWidget {
           ],
           Flexible(
             child: Column(
+              crossAxisAlignment: isMe
+                  ? CrossAxisAlignment.end
+                  : CrossAxisAlignment.start,
+              children: [
+                if (!isMe)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 2, left: 4),
+                    child: Text(
+                      message.senderName,
+                      style: const TextStyle(
+                          color: Colors.white60, fontSize: 11),
+                    ),
+                  ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 14, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: isMe
+                        ? AppColors.primary
+                        : Colors.white.withOpacity(0.12),
+                    borderRadius: BorderRadius.only(
+                      topLeft: const Radius.circular(16),
+                      topRight: const Radius.circular(16),
+                      bottomLeft:
+                          Radius.circular(isMe ? 16 : 4),
+                      bottomRight:
