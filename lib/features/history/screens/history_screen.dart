@@ -26,3 +26,32 @@ class HistoryScreen extends ConsumerWidget {
         ),
       ),
       body: historyAsync.when(
+        data: (meetings) {
+          if (meetings.isEmpty) {
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 80,
+                    height: 80,
+                    decoration: const BoxDecoration(
+                      color: AppColors.surfaceVariant,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.video_call_outlined,
+                        size: 40, color: AppColors.textTertiary),
+                  ),
+                  const SizedBox(height: 20),
+                  const Text(
+                    'No meetings yet',
+                    style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.onSurface),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Start or join a meeting to see it here',
+                    style: TextStyle(
+                        color: AppColors.textSecondary, fontSize: 14),
