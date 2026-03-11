@@ -168,3 +168,31 @@ class _HistoryTile extends ConsumerWidget {
                 children: [
                   Container(
                     width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: meeting.isActive
+                          ? AppColors.primary.withValues(alpha: 0.1)
+                          : AppColors.surfaceVariant,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(
+                      meeting.isActive
+                          ? Icons.videocam
+                          : Icons.videocam_off_outlined,
+                      color: meeting.isActive
+                          ? AppColors.primary
+                          : AppColors.textSecondary,
+                      size: 22,
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              meeting.meetingId,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
