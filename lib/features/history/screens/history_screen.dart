@@ -338,3 +338,32 @@ class _HistoryTile extends ConsumerWidget {
   }
 
   void _showSavedSummary(BuildContext context) {
+    final s = MeetingSummary.fromMap(meeting.summary!);
+
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => _SavedSummaryView(
+        meetingId: meeting.meetingId,
+        summary: s,
+      ),
+    ));
+  }
+}
+
+// ─── Saved summary view ─────────────────────────────────────────────────────
+
+class _SavedSummaryView extends StatelessWidget {
+  final String meetingId;
+  final MeetingSummary summary;
+
+  const _SavedSummaryView({
+    required this.meetingId,
+    required this.summary,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final durationMin = (summary.durationSeconds / 60).ceil();
+
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
