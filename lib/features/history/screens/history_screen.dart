@@ -196,3 +196,32 @@ class _HistoryTile extends ConsumerWidget {
                               meeting.meetingId,
                               style: const TextStyle(
                                 fontWeight: FontWeight.w600,
+                                fontSize: 14,
+                                fontFamily: 'monospace',
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            if (meeting.isActive) _buildBadge('Active', AppColors.secondary),
+                            if (hasSummary) _buildBadge('AI Summary', AppColors.primary),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        Row(
+                          children: [
+                            const Icon(Icons.access_time,
+                                size: 12, color: AppColors.textTertiary),
+                            const SizedBox(width: 4),
+                            Text(
+                              endTime != null
+                                  ? '$startTime – $endTime${durationStr.isNotEmpty ? ' ($durationStr)' : ''}'
+                                  : 'Started at $startTime',
+                              style: const TextStyle(
+                                  color: AppColors.textSecondary,
+                                  fontSize: 12),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 3),
+                        Row(
+                          children: [
+                            const Icon(Icons.people_outline,
