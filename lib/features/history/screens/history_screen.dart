@@ -310,3 +310,31 @@ class _HistoryTile extends ConsumerWidget {
                 ListTile(
                   leading: const Icon(Icons.video_call,
                       color: AppColors.primary),
+                  title: const Text('Rejoin meeting',
+                      style: TextStyle(color: AppColors.primary)),
+                  onTap: () {
+                    Navigator.pop(context);
+                    context.push('/meeting/${meeting.meetingId}');
+                  },
+                ),
+              if (hasSummary)
+                ListTile(
+                  leading: const Icon(Icons.smart_toy,
+                      color: AppColors.primary),
+                  title: const Text('View AI Summary',
+                      style: TextStyle(color: AppColors.primary)),
+                  subtitle: const Text('Key points, actions & speaker breakdown',
+                      style: TextStyle(fontSize: 12)),
+                  onTap: () {
+                    Navigator.pop(context);
+                    _showSavedSummary(context);
+                  },
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showSavedSummary(BuildContext context) {
