@@ -140,3 +140,31 @@ class _HistoryTile extends ConsumerWidget {
       final h = duration.inHours;
       final m = duration.inMinutes % 60;
       if (h > 0) {
+        durationStr = '${h}h ${m}m';
+      } else if (m > 0) {
+        durationStr = '${m}m';
+      } else {
+        durationStr = '< 1m';
+      }
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          boxShadow: AppShadows.card,
+        ),
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(14),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: () => _showOptions(context, ref),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Container(
+                    width: 48,
