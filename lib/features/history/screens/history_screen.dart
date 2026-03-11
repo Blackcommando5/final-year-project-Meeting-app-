@@ -282,3 +282,31 @@ class _HistoryTile extends ConsumerWidget {
             children: [
               Container(
                 width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: AppColors.divider,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(meeting.meetingId,
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontFamily: 'monospace',
+                      fontSize: 15)),
+              const SizedBox(height: 8),
+              ListTile(
+                leading: const Icon(Icons.copy),
+                title: const Text('Copy meeting code'),
+                onTap: () {
+                  Navigator.pop(context);
+                  Clipboard.setData(
+                      ClipboardData(text: meeting.meetingId));
+                  HapticFeedback.lightImpact();
+                  showSnackBar(context, 'Meeting code copied!');
+                },
+              ),
+              if (meeting.isActive)
+                ListTile(
+                  leading: const Icon(Icons.video_call,
+                      color: AppColors.primary),
