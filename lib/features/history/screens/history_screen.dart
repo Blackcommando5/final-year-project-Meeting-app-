@@ -367,3 +367,31 @@ class _SavedSummaryView extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
+        title: const Text('AI Summary'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.copy),
+            tooltip: 'Copy summary',
+            onPressed: () {
+              final buffer = StringBuffer();
+              buffer.writeln('Meeting Summary — $meetingId');
+              buffer.writeln('=' * 40);
+              buffer.writeln(summary.overallSummary);
+              buffer.writeln();
+              for (final p in summary.keyPoints) {
+                buffer.writeln('  • $p');
+              }
+              if (summary.actionItems.isNotEmpty) {
+                buffer.writeln('\nAction Items:');
+                for (final a in summary.actionItems) {
+                  buffer.writeln('  ☐ $a');
+                }
+              }
+              Clipboard.setData(ClipboardData(text: buffer.toString()));
+              showSnackBar(context, 'Summary copied!');
+            },
+          ),
+        ],
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
