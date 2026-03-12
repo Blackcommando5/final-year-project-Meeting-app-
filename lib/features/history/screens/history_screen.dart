@@ -452,3 +452,31 @@ class _SavedSummaryView extends StatelessWidget {
                 Column(
                   children: summary.keyPoints
                       .map((p) => Padding(
+                            padding: const EdgeInsets.only(bottom: 6),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text('•  ', style: TextStyle(fontWeight: FontWeight.bold)),
+                                Expanded(child: Text(p, style: const TextStyle(fontSize: 13.5, height: 1.4))),
+                              ],
+                            ),
+                          ))
+                      .toList(),
+                ),
+              ),
+            ],
+
+            if (summary.actionItems.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              _buildSection(
+                Icons.check_circle_outline,
+                'Action Items',
+                AppColors.secondary,
+                Column(
+                  children: summary.actionItems
+                      .map((item) => Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Icon(Icons.radio_button_unchecked,
