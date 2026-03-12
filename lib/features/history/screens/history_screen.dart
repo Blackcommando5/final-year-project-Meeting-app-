@@ -480,3 +480,31 @@ class _SavedSummaryView extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Icon(Icons.radio_button_unchecked,
+                                    size: 16, color: AppColors.secondary),
+                                const SizedBox(width: 8),
+                                Expanded(child: Text(item, style: const TextStyle(fontSize: 13.5, height: 1.4))),
+                              ],
+                            ),
+                          ))
+                      .toList(),
+                ),
+              ),
+            ],
+
+            if (summary.speakerSummaries.isNotEmpty) ...[
+              const SizedBox(height: 20),
+              const Text('Speaker Contributions',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+              const SizedBox(height: 12),
+              ...summary.speakerSummaries.entries.map((e) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(10),
+                        boxShadow: AppShadows.card,
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
