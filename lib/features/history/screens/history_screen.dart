@@ -423,3 +423,32 @@ class _SavedSummaryView extends StatelessWidget {
                       children: [
                         Text(meetingId,
                             style: const TextStyle(
+                                fontFamily: 'monospace',
+                                fontWeight: FontWeight.w600,
+                                fontSize: 14)),
+                        const SizedBox(height: 2),
+                        Text(
+                          '$durationMin min · ${summary.speakerSummaries.length} speakers',
+                          style: const TextStyle(
+                              color: AppColors.textSecondary, fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
+
+            _buildSection(Icons.summarize, 'Summary', AppColors.primary,
+                Text(summary.overallSummary, style: const TextStyle(fontSize: 14, height: 1.6))),
+
+            if (summary.keyPoints.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              _buildSection(
+                Icons.lightbulb_outline,
+                'Key Points',
+                AppColors.warning,
+                Column(
+                  children: summary.keyPoints
+                      .map((p) => Padding(
