@@ -11,3 +11,16 @@ final firestoreServiceProvider =
 
 final authStateChangesProvider = StreamProvider<User?>((ref) {
   return ref.watch(authServiceProvider).authStateChanges;
+});
+
+/// Current Firebase user ID — null when signed out.
+final currentUserIdProvider = Provider<String?>((ref) {
+  return ref.watch(authStateChangesProvider).asData?.value?.uid;
+});
+
+/// Streams the Firestore UserModel for the current user.
+final currentUserDataProvider = StreamProvider<UserModel?>((ref) {
+  final uid = ref.watch(currentUserIdProvider);
+  if (uid == null) return Stream.value(null);
+  return ref.watch(firestoreServiceProvider).userStream(uid);
+});
